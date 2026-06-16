@@ -1,0 +1,67 @@
+@if (loading()) {
+  <div class="state-msg">Loading digest…</div>
+} @else if (error()) {
+  <div class="state-msg error">
+    <strong>{{ error() }}</strong>
+    <p>Run <code>/guardian-digest</code> in Claude Code to generate the latest digest.</p>
+  </div>
+} @else if (signals().length === 0) {
+  <div class="state-msg empty">
+    <h2>You're clear.</h2>
+    <p>No signals match your current filters. Either nothing needs your attention, or your severity threshold is hiding lower-priority items.</p>
+  </div>
+} @else {
+  <section class="stats">
+    <div class="stat"><span class="num">{{ stats().total }}</span><span class="lbl">total</span></div>
+    <div class="stat blocked"><span class="num">{{ stats().blocked }}</span><span class="lbl">blocked</span></div>
+    <div class="stat drift"><span class="num">{{ stats().drift }}</span><span class="lbl">drift</span></div>
+    <div class="stat stale"><span class="num">{{ stats().stale }}</span><span class="lbl">stale</span></div>
+    <div class="stat actionable"><span class="num">{{ stats().actionable }}</span><span class="lbl">actionable</span></div>
+  </section>
+
+  <section class="cards">
+    @for (sig of signals(); track sig.id) {
+      <article class="card" [attr.data-category]="sig.category" [attr.data-severity]="sig.severity">
+        <header class="card-head">
+          <div class="meta">
+            <span class="severity">{{ sig.severity }}</span>
+            <span class="category">{{ sig.category }}</span>
+            <span class="source">{{ sig.source }}</span>
+          </div>
+          <span class="updated">{{ sig.lastUpdated | date: 'mediumDate' }}</span>
+        </header>
+
+        <h3 class="title">{{ sig.title }}</h3>
+        <a class="ext-id" [href]="sig.externalUrl" target="_blank" rel="noopener">{{ sig.externalId }} ↗</a>
+
+        <p class="why"><strong>Why flagged:</strong> {{ sig.whyFlagged }}</p>
+
+        <div class="next-action">
+          <strong>Next action:</strong> {{ sig.nextAction }}
+        </div>
+
+        @if (mode() === 'junior' && sig.juniorContext) {
+          <button type="button" class="explain-btn" (click)="toggleExpanded(sig.id)">
+            {{ isExpanded(sig.id) ? '− Hide context' : '+ Why does this matter?' }}
+          </button>
+          @if (isExpanded(sig.id)) {
+            <div class="junior-context">
+              <p>{{ sig.juniorContext }}</p>
+              @if (sig.concepts && sig.concepts.length > 0) {
+                <div class="concepts">
+                  @for (c of sig.concepts; track c) {
+                    <span class="concept-tag">{{ c }}</span>
+                  }
+                </div>
+              }
+            </div>
+          }
+        }
+
+        <footer class="card-foot">
+          <a class="primary-btn" [href]="sig.externalUrl" target="_blank" rel="noopener">Open in {{ sig.source === 'jira' ? 'JIRA' : 'ServiceNow' }} →</a>
+        </footer>
+      </article>
+    }
+  </section>
+}

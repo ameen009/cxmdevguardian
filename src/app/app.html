@@ -1,0 +1,52 @@
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <div>
+        <h1>CXM Developer Guardian</h1>
+        <p class="tagline">For helping you build a future, not for a shortcut.</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="username-form">
+        <input
+          class="username-input"
+          type="text"
+          placeholder="JIRA username"
+          [value]="usernameInput()"
+          (input)="onUsernameInput($event)"
+          (keydown.enter)="fetch()"
+          [disabled]="fetchState() === 'running'"
+        />
+        <button class="fetch-btn" type="button" (click)="fetch()" [disabled]="fetchState() === 'running' || !usernameInput().trim()">
+          @switch (fetchState()) {
+            @case ('running') { ⏳ Fetching… }
+            @case ('error') { ✗ Error }
+            @default { Fetch }
+          }
+        </button>
+      </div>
+      <span class="mode-chip" [attr.data-mode]="mode()">{{ mode() }} mode</span>
+      @if (generatedAt(); as g) {
+        <span class="timestamp">Updated {{ g | date: 'shortTime' }}</span>
+      }
+      <button class="refresh-btn" (click)="refresh()" type="button">↻ Refresh</button>
+    </div>
+  </header>
+
+  <nav class="tabnav">
+    <a routerLink="/digest" routerLinkActive="active">
+      Digest
+      @if (stats().total > 0) {
+        <span class="badge">{{ stats().total }}</span>
+      }
+    </a>
+    <a routerLink="/concepts" routerLinkActive="active">Concepts</a>
+    <a routerLink="/settings" routerLinkActive="active">Settings</a>
+  </nav>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

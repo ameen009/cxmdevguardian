@@ -1,0 +1,71 @@
+<header class="page-head">
+  <h2>Your concepts</h2>
+  <p class="sub">Mark what you understand. Guardian explains the rest in plain language — never as code.</p>
+</header>
+
+@if (concepts().length === 0) {
+  <div class="empty">
+    <p>No concepts tracked yet. Open a card in the Digest tab and click "Why does this matter?" to start building your map.</p>
+  </div>
+} @else {
+  <section class="group">
+    <h3 class="group-head"><span class="dot confident"></span> Confident <span class="count">{{ grouped().confident.length }}</span></h3>
+    @if (grouped().confident.length === 0) {
+      <p class="group-empty">Nothing confirmed yet.</p>
+    } @else {
+      @for (c of grouped().confident; track c.id) {
+        <article class="concept">
+          <h4>{{ c.name }}</h4>
+          <p>{{ c.oneLiner }}</p>
+          <footer>
+            <span class="seen">Last seen {{ c.lastSeenAt | date: 'mediumDate' }}</span>
+            <div class="actions">
+              <button (click)="setConfidence(c.id, 'learning')">↓ Move to learning</button>
+            </div>
+          </footer>
+        </article>
+      }
+    }
+  </section>
+
+  <section class="group">
+    <h3 class="group-head"><span class="dot learning"></span> Learning <span class="count">{{ grouped().learning.length }}</span></h3>
+    @if (grouped().learning.length === 0) {
+      <p class="group-empty">Nothing in progress.</p>
+    } @else {
+      @for (c of grouped().learning; track c.id) {
+        <article class="concept">
+          <h4>{{ c.name }}</h4>
+          <p>{{ c.oneLiner }}</p>
+          <footer>
+            <span class="seen">Last seen {{ c.lastSeenAt | date: 'mediumDate' }}</span>
+            <div class="actions">
+              <button (click)="setConfidence(c.id, 'new')">↓ New</button>
+              <button class="primary" (click)="setConfidence(c.id, 'confident')">✓ Got it</button>
+            </div>
+          </footer>
+        </article>
+      }
+    }
+  </section>
+
+  <section class="group">
+    <h3 class="group-head"><span class="dot new"></span> New <span class="count">{{ grouped().new.length }}</span></h3>
+    @if (grouped().new.length === 0) {
+      <p class="group-empty">No new concepts queued.</p>
+    } @else {
+      @for (c of grouped().new; track c.id) {
+        <article class="concept">
+          <h4>{{ c.name }}</h4>
+          <p>{{ c.oneLiner }}</p>
+          <footer>
+            <span class="seen">First seen {{ c.lastSeenAt | date: 'mediumDate' }}</span>
+            <div class="actions">
+              <button (click)="setConfidence(c.id, 'learning')">Start learning →</button>
+            </div>
+          </footer>
+        </article>
+      }
+    }
+  </section>
+}

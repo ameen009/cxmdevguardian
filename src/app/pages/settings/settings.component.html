@@ -1,0 +1,64 @@
+<header class="page-head">
+  <h2>Settings</h2>
+  <p class="sub">Personalize how Guardian reaches you. Stored locally — nothing is shared.</p>
+</header>
+
+<section class="card">
+  <h3>Developer mode</h3>
+  <p class="hint">Junior mode adds plain-language context to every signal. Senior mode is dense and direct.</p>
+  <div class="row">
+    @for (m of modes; track m) {
+      <button
+        type="button"
+        class="seg"
+        [class.active]="mode() === m"
+        (click)="setMode(m)">
+        {{ m }}
+      </button>
+    }
+  </div>
+</section>
+
+<section class="card">
+  <h3>Severity threshold</h3>
+  <p class="hint">{{ severityHelp(severityThreshold()) }}</p>
+  <div class="row">
+    @for (s of severities; track s) {
+      <button
+        type="button"
+        class="seg"
+        [class.active]="severityThreshold() === s"
+        (click)="setSeverity(s)">
+        {{ s }}
+      </button>
+    }
+  </div>
+</section>
+
+<section class="card">
+  <h3>Sources</h3>
+  <p class="hint">Mute a source to hide its signals from your digest. You can still re-enable any time.</p>
+  <div class="source-list">
+    @for (s of sources; track s) {
+      <label class="source-row">
+        <span class="source-name">{{ s === 'jira' ? 'JIRA' : 'ServiceNow' }}</span>
+        <button
+          type="button"
+          class="toggle"
+          [class.muted]="isMuted(s)"
+          (click)="toggleSource(s)">
+          {{ isMuted(s) ? 'Muted' : 'Active' }}
+        </button>
+      </label>
+    }
+  </div>
+</section>
+
+<section class="card faded">
+  <h3>Coming in v2</h3>
+  <ul>
+    <li>Quiet hours — pause digest delivery in chosen ranges.</li>
+    <li>Digest frequency (daily / twice-daily) once scheduled runs are wired.</li>
+    <li>Concept-level reminders driven by spaced repetition.</li>
+  </ul>
+</section>

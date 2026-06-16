@@ -1,0 +1,36 @@
+{
+  "concepts": [
+    {
+      "id": "c-jira-workflow",
+      "name": "JIRA workflow",
+      "oneLiner": "States a ticket moves through (Open → In Progress → Done) and the rules between them.",
+      "confidence": "confident",
+      "lastSeenAt": "2026-06-10T08:00:00Z",
+      "relatedSignalIds": ["sig-001"]
+    },
+    {
+      "id": "c-http-status",
+      "name": "HTTP status codes",
+      "oneLiner": "3-digit codes returned by APIs: 2xx success, 4xx client error, 5xx server error.",
+      "confidence": "learning",
+      "lastSeenAt": "2026-06-12T14:00:00Z",
+      "relatedSignalIds": ["sig-002"]
+    },
+    {
+      "id": "c-incident-lifecycle",
+      "name": "Incident lifecycle",
+      "oneLiner": "Stages an incident moves through: New → Assigned → In Progress → Resolved → Closed.",
+      "confidence": "new",
+      "lastSeenAt": "2026-06-14T11:00:00Z",
+      "relatedSignalIds": ["sig-003"]
+    },
+    {
+      "id": "c-drift",
+      "name": "Cross-system traceability",
+      "oneLiner": "Linking related items across tools (JIRA ↔ ServiceNow ↔ Git) so state stays consistent.",
+      "confidence": "learning",
+      "lastSeenAt": "2026-06-13T16:00:00Z",
+      "relatedSignalIds": ["sig-004"]
+    }
+  ]
+}

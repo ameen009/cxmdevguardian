@@ -1,0 +1,113 @@
+.page-head {
+  margin-bottom: 1.5rem;
+}
+
+.page-head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.sub {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.card.faded {
+  background: #fafbfc;
+  color: var(--muted);
+}
+
+.card h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+.hint {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.seg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-transform: capitalize;
+  min-width: 70px;
+}
+
+.seg:hover {
+  background: #eef2f7;
+}
+
+.seg.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+  font-weight: 500;
+}
+
+.source-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.source-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  background: #fafbfc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.source-name {
+  font-weight: 500;
+}
+
+.toggle {
+  background: #e0f3ef;
+  color: var(--cat-actionable);
+  border: 1px solid #b6e1d6;
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.toggle.muted {
+  background: #eef0f3;
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.card ul {
+  margin: 0.4rem 0 0 1.1rem;
+  padding: 0;
+  font-size: 0.88rem;
+}
+
+.card ul li {
+  margin-bottom: 0.3rem;
+}
