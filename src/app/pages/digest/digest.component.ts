@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { DigestService } from '../../services/digest.service';
 import { DigestSignal } from '../../models/digest.model';
 
@@ -12,12 +14,15 @@ import { DigestSignal } from '../../models/digest.model';
 })
 export class DigestComponent {
   private readonly digestService = inject(DigestService);
+  private readonly http = inject(HttpClient);
 
   readonly signals = this.digestService.visibleSignals;
   readonly stats = this.digestService.stats;
   readonly loading = this.digestService.loading;
   readonly error = this.digestService.error;
   readonly mode = computed(() => this.digestService.preferences().mode);
+  readonly hasMore = this.digestService.hasMore;
+  readonly loadMoreState = this.digestService.loadMoreState;
 
   private readonly expandedIds = signal<Set<string>>(new Set());
 
@@ -37,5 +42,23 @@ export class DigestComponent {
 
   trackById(_: number, sig: DigestSignal): string {
     return sig.id;
+  }
+
+  async loadMore(): Promise<void> {
+    const username = this.digestService.preferences().jiraUsername;
+    if (!username) return;
+    const offset = this.digestService.digest()?.signals.length ?? 0;
+
+    this.digestService.loadMoreState.set('running');
+    try {
+      await firstValueFrom(
+        this.http.post('http://localhost:4201/fetch', { username, offset, limit: 5 }, { responseType: 'json' })
+      );
+      await this.digestService.loadDigest();
+    } catch (err) {
+      console.error('[loadMore] error:', err);
+    } finally {
+      this.digestService.loadMoreState.set('idle');
+    }
   }
 }

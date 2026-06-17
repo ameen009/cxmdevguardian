@@ -33,6 +33,13 @@ export class DigestService {
   readonly preferences = signal<Preferences>(this.loadPrefs());
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
+  readonly loadMoreState = signal<'idle' | 'running'>('idle');
+
+  readonly hasMore = computed(() => {
+    const d = this.digest();
+    if (!d || !d.totalCount) return false;
+    return d.signals.length < d.totalCount;
+  });
 
   readonly visibleSignals = computed<DigestSignal[]>(() => {
     const d = this.digest();
@@ -73,7 +80,7 @@ export class DigestService {
       this.digest.set(null);
       this.digest.set(data);
     } catch (err) {
-      this.error.set('Failed to load digest. Run the slash command first.');
+      this.error.set('No digest yet. Enter your JIRA username and click Fetch.');
       console.error(err);
     } finally {
       this.loading.set(false);

@@ -53,8 +53,8 @@ export class App implements OnInit {
     console.log('[fetch] overlay shown, sending POST...');
 
     try {
-      const result = await firstValueFrom(
-        this.http.post('http://localhost:4201/fetch', { username }, { responseType: 'json' })
+      const result: any = await firstValueFrom(
+        this.http.post('http://localhost:4201/fetch', { username, offset: 0, limit: 3 }, { responseType: 'json' })
       );
       console.log('[fetch] POST resolved:', result);
       await this.digestService.loadDigest();
@@ -65,6 +65,25 @@ export class App implements OnInit {
       this.fetchState.set('error');
       document.body.classList.remove('fetching');
       setTimeout(() => this.fetchState.set('idle'), 4000);
+    }
+  }
+
+  async loadMore(): Promise<void> {
+    const username = this.usernameInput().trim();
+    if (!username) return;
+    const offset = this.digestService.digest()?.signals.length ?? 0;
+
+    this.digestService.loadMoreState.set('running');
+    try {
+      const result: any = await firstValueFrom(
+        this.http.post('http://localhost:4201/fetch', { username, offset, limit: 5 }, { responseType: 'json' })
+      );
+      console.log('[loadMore] POST resolved:', result);
+      await this.digestService.loadDigest();
+    } catch (err) {
+      console.error('[loadMore] error:', err);
+    } finally {
+      this.digestService.loadMoreState.set('idle');
     }
   }
 }

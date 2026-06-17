@@ -28,6 +28,7 @@ export interface Digest {
   generatedAt: string;
   user: string;
   requestedUser: string;
+  totalCount: number;
   signals: DigestSignal[];
 }
 

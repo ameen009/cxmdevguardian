@@ -3,7 +3,7 @@
 } @else if (error()) {
   <div class="state-msg error">
     <strong>{{ error() }}</strong>
-    <p>Run <code>/guardian-digest</code> in Claude Code to generate the latest digest.</p>
+    <p>Enter your JIRA username above and click <strong>Fetch</strong> to generate your digest.</p>
   </div>
 } @else if (signals().length === 0) {
   <div class="state-msg empty">
@@ -19,49 +19,66 @@
     <div class="stat actionable"><span class="num">{{ stats().actionable }}</span><span class="lbl">actionable</span></div>
   </section>
 
-  <section class="cards">
-    @for (sig of signals(); track sig.id) {
-      <article class="card" [attr.data-category]="sig.category" [attr.data-severity]="sig.severity">
-        <header class="card-head">
-          <div class="meta">
-            <span class="severity">{{ sig.severity }}</span>
-            <span class="category">{{ sig.category }}</span>
-            <span class="source">{{ sig.source }}</span>
-          </div>
-          <span class="updated">{{ sig.lastUpdated | date: 'mediumDate' }}</span>
-        </header>
+  <div class="cards-viewport">
+    <div class="cards-scroll">
+      <section class="cards">
+        @for (sig of signals(); track sig.id) {
+          <article class="card" [attr.data-category]="sig.category" [attr.data-severity]="sig.severity">
+            <header class="card-head">
+              <div class="meta">
+                <span class="severity">{{ sig.severity }}</span>
+                <span class="category">{{ sig.category }}</span>
+                <span class="source">{{ sig.source }}</span>
+              </div>
+              <span class="updated">{{ sig.lastUpdated | date: 'mediumDate' }}</span>
+            </header>
 
-        <h3 class="title">{{ sig.title }}</h3>
-        <a class="ext-id" [href]="sig.externalUrl" target="_blank" rel="noopener">{{ sig.externalId }} ↗</a>
+            <h3 class="title">{{ sig.title }}</h3>
+            <a class="ext-id" [href]="sig.externalUrl" target="_blank" rel="noopener">{{ sig.externalId }} ↗</a>
 
-        <p class="why"><strong>Why flagged:</strong> {{ sig.whyFlagged }}</p>
+            <p class="why"><strong>Why flagged:</strong> {{ sig.whyFlagged }}</p>
 
-        <div class="next-action">
-          <strong>Next action:</strong> {{ sig.nextAction }}
-        </div>
+            <div class="next-action">
+              <strong>Next action:</strong> {{ sig.nextAction }}
+            </div>
 
-        @if (mode() === 'junior' && sig.juniorContext) {
-          <button type="button" class="explain-btn" (click)="toggleExpanded(sig.id)">
-            {{ isExpanded(sig.id) ? '− Hide context' : '+ Why does this matter?' }}
-          </button>
-          @if (isExpanded(sig.id)) {
-            <div class="junior-context">
-              <p>{{ sig.juniorContext }}</p>
-              @if (sig.concepts && sig.concepts.length > 0) {
-                <div class="concepts">
-                  @for (c of sig.concepts; track c) {
-                    <span class="concept-tag">{{ c }}</span>
+            @if (mode() === 'junior' && sig.juniorContext) {
+              <button type="button" class="explain-btn" (click)="toggleExpanded(sig.id)">
+                {{ isExpanded(sig.id) ? '− Hide context' : '+ Why does this matter?' }}
+              </button>
+              @if (isExpanded(sig.id)) {
+                <div class="junior-context">
+                  <p>{{ sig.juniorContext }}</p>
+                  @if (sig.concepts && sig.concepts.length > 0) {
+                    <div class="concepts">
+                      @for (c of sig.concepts; track c) {
+                        <span class="concept-tag">{{ c }}</span>
+                      }
+                    </div>
                   }
                 </div>
               }
-            </div>
-          }
-        }
+            }
 
-        <footer class="card-foot">
-          <a class="primary-btn" [href]="sig.externalUrl" target="_blank" rel="noopener">Open in {{ sig.source === 'jira' ? 'JIRA' : 'ServiceNow' }} →</a>
-        </footer>
-      </article>
+            <footer class="card-foot">
+              <a class="primary-btn" [href]="sig.externalUrl" target="_blank" rel="noopener">Open in {{ sig.source === 'jira' ? 'JIRA' : 'ServiceNow' }} →</a>
+            </footer>
+          </article>
+        }
+      </section>
+    </div>
+
+    @if (hasMore()) {
+      <footer class="cards-footer">
+        <button
+          class="load-more-btn"
+          type="button"
+          (click)="loadMore()"
+          [disabled]="loadMoreState() === 'running'"
+        >
+          {{ loadMoreState() === 'running' ? 'Loading…' : 'Load next 5' }}
+        </button>
+      </footer>
     }
-  </section>
+  </div>
 }
