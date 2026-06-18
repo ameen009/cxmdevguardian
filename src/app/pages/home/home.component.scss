@@ -1,0 +1,136 @@
+.page-head {
+  margin-bottom: 1.5rem;
+}
+
+.head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page-head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.sub {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.cached-at {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.err-msg {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: var(--cat-blocked);
+}
+
+.refresh-btn {
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) { background: #eef2f7; }
+  &:disabled { opacity: 0.55; cursor: not-allowed; }
+}
+
+.empty {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* ── Table ─────────────────────────────────────────────────── */
+
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.overview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.overview-table thead tr {
+  border-bottom: 2px solid var(--border);
+}
+
+.overview-table th {
+  text-align: left;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.overview-table tbody tr {
+  border-bottom: 1px solid var(--border);
+
+  &:last-child { border-bottom: none; }
+  &:hover { background: #f7f9fc; }
+}
+
+.overview-table td {
+  padding: 0.85rem 1.25rem;
+  vertical-align: middle;
+}
+
+.username {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.count {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.month {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.fetching-dot {
+  color: var(--muted);
+  font-size: 1rem;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.err-badge {
+  font-size: 0.72rem;
+  background: #fde8e8;
+  color: var(--cat-blocked);
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+}

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { DigestService } from '../../services/digest.service';
 import { DigestSignal } from '../../models/digest.model';
@@ -15,6 +16,7 @@ import { DigestSignal } from '../../models/digest.model';
 export class DigestComponent {
   private readonly digestService = inject(DigestService);
   private readonly http = inject(HttpClient);
+  private readonly router = inject(Router);
 
   readonly signals = this.digestService.visibleSignals;
   readonly stats = this.digestService.stats;
@@ -23,6 +25,7 @@ export class DigestComponent {
   readonly mode = computed(() => this.digestService.preferences().mode);
   readonly hasMore = this.digestService.hasMore;
   readonly loadMoreState = this.digestService.loadMoreState;
+  readonly matchedSignalIds = this.digestService.matchedSignalIds;
 
   private readonly expandedIds = signal<Set<string>>(new Set());
 
@@ -38,6 +41,22 @@ export class DigestComponent {
       next.add(id);
     }
     this.expandedIds.set(next);
+  }
+
+  hasModuleMatch(sigId: string): boolean {
+    return this.matchedSignalIds().has(sigId);
+  }
+
+  navigateToGuide(sig: DigestSignal): void {
+    this.router.navigate(['/guide'], {
+      queryParams: { id: sig.id },
+      state: {
+        signalId: sig.id,
+        title: sig.title,
+        whyFlagged: sig.whyFlagged,
+        nextAction: sig.nextAction,
+      },
+    });
   }
 
   trackById(_: number, sig: DigestSignal): string {

@@ -1,71 +1,53 @@
 <header class="page-head">
   <h2>Your concepts</h2>
-  <p class="sub">Mark what you understand. Guardian explains the rest in plain language — never as code.</p>
+  <p class="sub">Drag cards between columns as your understanding grows.</p>
 </header>
 
 @if (concepts().length === 0) {
   <div class="empty">
-    <p>No concepts tracked yet. Open a card in the Digest tab and click "Why does this matter?" to start building your map.</p>
+    <p>No concepts tracked yet. Open a ticket card in Digest and click "? Understand" to start building your map.</p>
   </div>
 } @else {
-  <section class="group">
-    <h3 class="group-head"><span class="dot confident"></span> Confident <span class="count">{{ grouped().confident.length }}</span></h3>
-    @if (grouped().confident.length === 0) {
-      <p class="group-empty">Nothing confirmed yet.</p>
-    } @else {
-      @for (c of grouped().confident; track c.id) {
-        <article class="concept">
-          <h4>{{ c.name }}</h4>
-          <p>{{ c.oneLiner }}</p>
-          <footer>
-            <span class="seen">Last seen {{ c.lastSeenAt | date: 'mediumDate' }}</span>
-            <div class="actions">
-              <button (click)="setConfidence(c.id, 'learning')">↓ Move to learning</button>
-            </div>
-          </footer>
-        </article>
-      }
-    }
-  </section>
+  <div class="kanban">
+    @for (col of columns; track col.key) {
+      <div
+        class="column"
+        [class.drag-over]="isOver(col.key)"
+        (dragover)="dragOver($event, col.key)"
+        (dragleave)="dragLeave(col.key)"
+        (drop)="drop($event, col.key)">
 
-  <section class="group">
-    <h3 class="group-head"><span class="dot learning"></span> Learning <span class="count">{{ grouped().learning.length }}</span></h3>
-    @if (grouped().learning.length === 0) {
-      <p class="group-empty">Nothing in progress.</p>
-    } @else {
-      @for (c of grouped().learning; track c.id) {
-        <article class="concept">
-          <h4>{{ c.name }}</h4>
-          <p>{{ c.oneLiner }}</p>
-          <footer>
-            <span class="seen">Last seen {{ c.lastSeenAt | date: 'mediumDate' }}</span>
-            <div class="actions">
-              <button (click)="setConfidence(c.id, 'new')">↓ New</button>
-              <button class="primary" (click)="setConfidence(c.id, 'confident')">✓ Got it</button>
-            </div>
-          </footer>
-        </article>
-      }
-    }
-  </section>
+        <h3 class="col-head">
+          <span class="dot" [class]="col.key"></span>
+          {{ col.label }}
+          <span class="count">{{ grouped()[col.key].length }}</span>
+        </h3>
 
-  <section class="group">
-    <h3 class="group-head"><span class="dot new"></span> New <span class="count">{{ grouped().new.length }}</span></h3>
-    @if (grouped().new.length === 0) {
-      <p class="group-empty">No new concepts queued.</p>
-    } @else {
-      @for (c of grouped().new; track c.id) {
-        <article class="concept">
-          <h4>{{ c.name }}</h4>
-          <p>{{ c.oneLiner }}</p>
-          <footer>
-            <span class="seen">First seen {{ c.lastSeenAt | date: 'mediumDate' }}</span>
-            <div class="actions">
-              <button (click)="setConfidence(c.id, 'learning')">Start learning →</button>
+        @if (grouped()[col.key].length === 0) {
+          <p class="col-empty">Drop cards here</p>
+        }
+
+        @for (c of grouped()[col.key]; track c.id) {
+          <article
+            class="concept-card"
+            draggable="true"
+            [class.dragging]="isDragging(c.id)"
+            (dragstart)="dragStart(c.id)"
+            (dragend)="dragEnd()">
+
+            <div class="card-top">
+              <span class="card-name">{{ c.name }}</span>
+              <span class="drag-handle" title="Drag to move">⇄</span>
             </div>
-          </footer>
-        </article>
-      }
+
+            @if (c.oneLiner) {
+              <p class="card-oneliner">{{ c.oneLiner }}</p>
+            }
+
+            <span class="card-date">{{ dateLabel(col.key) }} {{ c.lastSeenAt | date: 'mediumDate' }}</span>
+          </article>
+        }
+      </div>
     }
-  </section>
+  </div>
 }

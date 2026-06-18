@@ -56,4 +56,6 @@ export interface Preferences {
   quietHours: { start: string; end: string } | null;
   mutedSources: SignalSource[];
   jiraUsername: string;
+  projectPath: string;
+  teamMembers: string;
 }

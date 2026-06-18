@@ -1,0 +1,62 @@
+<header class="page-head">
+  <div class="head-row">
+    <div>
+      <h2>Team overview</h2>
+      <p class="sub">Open ticket counts per team member this month.</p>
+    </div>
+    <button
+      type="button"
+      class="refresh-btn"
+      (click)="refresh()"
+      [disabled]="refreshState() === 'running' || teamMembers().length === 0">
+      @if (refreshState() === 'running') { ⏳ Fetching… } @else { ↻ Refresh }
+    </button>
+  </div>
+  @if (overview().cachedAt) {
+    <p class="cached-at">Last updated {{ overview().cachedAt | date: 'short' }}</p>
+  }
+  @if (refreshState() === 'error') {
+    <p class="err-msg">{{ errorMsg() }}</p>
+  }
+</header>
+
+@if (teamMembers().length === 0) {
+  <div class="empty">
+    <p>No team members configured. Go to <strong>Settings → Team members</strong> and add comma-separated JIRA usernames.</p>
+  </div>
+} @else {
+  <div class="table-wrap">
+    <table class="overview-table">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Open tickets</th>
+          <th>Month</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (overview().rows.length === 0) {
+          @for (m of teamMembers(); track m) {
+            <tr class="pending-row">
+              <td>{{ m }}</td>
+              <td class="muted">—</td>
+              <td class="muted">—</td>
+            </tr>
+          }
+        } @else {
+          @for (row of overview().rows; track row.username) {
+            <tr>
+              <td class="username">{{ row.username }}</td>
+              <td class="count" [class.error-count]="row.error">
+                @if (row.pending) { <span class="fetching-dot">…</span> }
+                @else if (row.error) { <span class="err-badge">error</span> }
+                @else { {{ row.count }} }
+              </td>
+              <td class="month">{{ row.pending ? '' : row.month }}</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+}

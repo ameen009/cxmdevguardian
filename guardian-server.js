@@ -13,6 +13,9 @@ const REQUEST_PATH = path.join(ROOT, '.guardian-request.json');
 const RESPONSE_PATH = path.join(ROOT, '.guardian-response.json');
 const RAW_TICKETS_PATH = path.join(ROOT, '.guardian-raw-tickets.json');
 const DIGEST_PATH = path.join(ROOT, 'public', 'digest.json');
+const PROJECT_MAP_PATH = path.join(ROOT, 'project-map.md');
+const USER_LEARNING_PATH = path.join(ROOT, 'user-learning.json');
+const TEAM_OVERVIEW_PATH = path.join(ROOT, 'team-overview.json');
 
 // Load .env if present (minimal inline parser — no extra deps)
 const envFile = path.join(ROOT, '.env');
@@ -208,7 +211,7 @@ function dedupeAndSort(signals) {
 const server = http.createServer((req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
 
   if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
 
@@ -304,6 +307,323 @@ const server = http.createServer((req, res) => {
       const hasMore = (safeOffset + newSignals.length) < totalCount;
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ status: 'done', username: cleanUsername, count: digest.signals?.length ?? 0, hasMore }));
+    });
+    return;
+  }
+
+  // ── GET /project-map ──────────────────────────────────────────────────────────
+  if (req.method === 'GET' && req.url === '/project-map') {
+    if (!fs.existsSync(PROJECT_MAP_PATH)) {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'No project map found. Go to Settings to set a project path and scan.' }));
+      return;
+    }
+    const content = fs.readFileSync(PROJECT_MAP_PATH, 'utf8');
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ content }));
+    return;
+  }
+
+  // ── POST /scan-project ────────────────────────────────────────────────────────
+  if (req.method === 'POST' && req.url === '/scan-project') {
+    let body = '';
+    req.on('data', (chunk) => (body += chunk));
+    req.on('end', async () => {
+      let projectPath;
+      try { ({ projectPath } = JSON.parse(body)); } catch {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Invalid JSON' }));
+        return;
+      }
+      if (!projectPath || typeof projectPath !== 'string') {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'projectPath is required' }));
+        return;
+      }
+      if (!fs.existsSync(projectPath)) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: `Path does not exist: ${projectPath}` }));
+        return;
+      }
+      try {
+        const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist', 'target', 'build', 'coverage', '.mvn', '.idea', 'assets', 'public', 'e2e']);
+
+        // Collect features per module by reading Spring Boot controller names + Angular component/module names
+        function extractFeatures(modulePath) {
+          const features = new Set();
+
+          // Spring Boot: controller class names → strip "Controller.java" suffix → feature name
+          const javaBase = path.join(modulePath, 'src', 'main', 'java');
+          if (fs.existsSync(javaBase)) {
+            const findJava = (dir) => {
+              let entries;
+              try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+              for (const e of entries) {
+                if (e.isDirectory()) { findJava(path.join(dir, e.name)); }
+                else if (e.name.endsWith('Controller.java')) {
+                  features.add(e.name.replace('Controller.java', '').replace(/([A-Z])/g, ' $1').trim());
+                }
+              }
+            };
+            findJava(javaBase);
+          }
+
+          // Angular: component folder names and .module.ts names inside src/app/modules
+          const angularModules = path.join(modulePath, 'src', 'app', 'modules');
+          if (fs.existsSync(angularModules)) {
+            let entries;
+            try { entries = fs.readdirSync(angularModules, { withFileTypes: true }); } catch { entries = []; }
+            for (const e of entries) {
+              if (e.isDirectory() && !SKIP_DIRS.has(e.name)) {
+                features.add(e.name.replace(/-/g, ' '));
+              }
+            }
+          }
+
+          return [...features].slice(0, 30); // cap per sub-package to keep prompt manageable
+        }
+
+        // Find the modules root — could be projectPath itself or projectPath/modules
+        const modulesRoot = fs.existsSync(path.join(projectPath, 'modules'))
+          ? path.join(projectPath, 'modules')
+          : projectPath;
+
+        const topLevel = fs.readdirSync(modulesRoot, { withFileTypes: true })
+          .filter(e => e.isDirectory() && !SKIP_DIRS.has(e.name) && !e.name.startsWith('.'))
+          .map(e => e.name);
+
+        // For each top-level module, deep-scan its sub-packages
+        const moduleData = [];
+        for (const mod of topLevel) {
+          const modPath = path.join(modulesRoot, mod);
+          const subPackages = fs.readdirSync(modPath, { withFileTypes: true })
+            .filter(e => e.isDirectory() && !SKIP_DIRS.has(e.name))
+            .map(e => e.name);
+
+          const allFeatures = new Set();
+          for (const sub of subPackages) {
+            const subFeatures = extractFeatures(path.join(modPath, sub));
+            subFeatures.forEach(f => allFeatures.add(f));
+          }
+          // Also scan the module root directly (flat structure)
+          const rootFeatures = extractFeatures(modPath);
+          rootFeatures.forEach(f => allFeatures.add(f));
+
+          moduleData.push({ module: mod, subPackages, features: [...allFeatures].slice(0, 40) });
+        }
+
+        const projectName = path.basename(projectPath);
+        const scanInput = moduleData.map(m =>
+          `Module: ${m.module}\n` +
+          `Sub-packages: ${m.subPackages.join(', ') || '(none)'}\n` +
+          `Detected features (from controllers/components): ${m.features.join(', ') || '(none)'}`
+        ).join('\n\n');
+
+        const scanPrompt = `You are analyzing a large enterprise Spring Boot + Angular CRM platform (SAP CXM).
+
+Each entry below represents one top-level module. You are given its sub-packages and a list of features detected from Spring Boot @RestController class names and Angular component/module names.
+
+Your task: for each module, produce a concise feature summary that tells a developer:
+1. What domain this module owns
+2. Which cross-cutting features it has implemented (e.g. party processing, approval workflow, pricing, document flow, item management, responsibility, data privacy, create-with-reference, search)
+
+This map will be used to help developers understand which modules have already solved a problem, so they can reference them when implementing the same feature in a new module.
+
+${scanInput}
+
+Output ONLY a markdown file in this EXACT format — no preamble, no explanation:
+
+# Project Map: ${projectName}
+
+| Module | Domain | Implemented Features |
+|--------|--------|----------------------|
+| module-name | one-word domain (e.g. Sales, Service, ML) | feature1, feature2, feature3 |
+
+Rules:
+- Keep feature names short and consistent (use the same label across modules, e.g. always "party processing" not "party determination" in one and "party handling" in another)
+- Include ALL modules, even if features list is empty
+- Do not invent features not evidenced by the sub-packages or detected feature names
+- Max 8 features per module`;
+
+        console.log(`[guardian] Scanning ${topLevel.length} modules from ${modulesRoot}...`);
+        const message = await client.messages.create({
+          model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-latest',
+          max_tokens: 8192,
+          messages: [{ role: 'user', content: scanPrompt }],
+        });
+        const mapContent = message.content[0]?.text || '';
+        fs.writeFileSync(PROJECT_MAP_PATH, mapContent);
+        console.log(`[guardian] project-map.md written (${topLevel.length} modules, ${mapContent.length} chars)`);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ status: 'done', modules: topLevel.length }));
+      } catch (err) {
+        console.error('[guardian] scan-project error:', err);
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: err.message }));
+      }
+    });
+    return;
+  }
+
+  // ── POST /explain-requirement ─────────────────────────────────────────────────
+  if (req.method === 'POST' && req.url === '/explain-requirement') {
+    let body = '';
+    req.on('data', (chunk) => (body += chunk));
+    req.on('end', async () => {
+      let signalId, title, whyFlagged, nextAction, projectMapContext;
+      try {
+        ({ signalId, title, whyFlagged, nextAction, projectMapContext = '' } = JSON.parse(body));
+      } catch {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Invalid JSON' }));
+        return;
+      }
+      try {
+        const prompt = `You are a senior developer explaining a JIRA ticket to a junior colleague. Be clear and practical — no code, only high-level concepts and context.
+
+JIRA Ticket: ${title}
+Why it was flagged: ${whyFlagged}
+Next action: ${nextAction}
+${projectMapContext ? `\nProject module map (for context):\n${projectMapContext}` : ''}
+
+Write a 2–4 paragraph plain-English explanation covering:
+1. What this ticket is about and why it matters
+2. What part of the application is involved (use the module map if available)
+3. What a developer needs to understand to tackle this — no code, just concepts and patterns
+
+Then list 3–7 short concept labels (e.g. "REST API", "Angular routing", "state management", "JIRA workflow").
+
+Respond with ONLY valid JSON — no markdown, no preamble:
+{
+  "explanation": "<2–4 paragraphs>",
+  "concepts": ["concept1", "concept2"]
+}`;
+
+        const message = await client.messages.create({
+          model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-latest',
+          max_tokens: 2048,
+          messages: [{ role: 'user', content: prompt }],
+        });
+        const raw = message.content[0]?.text || '';
+        const stripped = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+        const firstBrace = stripped.indexOf('{');
+        const lastBrace = stripped.lastIndexOf('}');
+        const jsonText = firstBrace !== -1 ? stripped.slice(firstBrace, lastBrace + 1) : stripped;
+        const result = JSON.parse(jsonText);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(result));
+      } catch (err) {
+        console.error('[guardian] explain-requirement error:', err);
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: err.message }));
+      }
+    });
+    return;
+  }
+
+  // ── GET /team-overview ────────────────────────────────────────────────────────
+  if (req.method === 'GET' && req.url === '/team-overview') {
+    if (!fs.existsSync(TEAM_OVERVIEW_PATH)) {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ rows: [], cachedAt: null }));
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(fs.readFileSync(TEAM_OVERVIEW_PATH, 'utf8'));
+    return;
+  }
+
+  // ── POST /team-overview/refresh ───────────────────────────────────────────────
+  // Streams NDJSON lines — one per member as each finishes, then a final {done:true} line.
+  if (req.method === 'POST' && req.url === '/team-overview/refresh') {
+    let body = '';
+    req.on('data', (chunk) => (body += chunk));
+    req.on('end', async () => {
+      let members;
+      try { ({ members } = JSON.parse(body)); } catch {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Invalid JSON' }));
+        return;
+      }
+      if (!Array.isArray(members) || members.length === 0) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'members array is required' }));
+        return;
+      }
+
+      res.writeHead(200, { 'Content-Type': 'application/x-ndjson', 'Transfer-Encoding': 'chunked' });
+
+      const rows = [];
+      const month = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' });
+
+      for (const username of members) {
+        const clean = String(username).trim();
+        if (!clean || !/^[A-Za-z0-9_@.-]+$/.test(clean)) continue;
+
+        const id = String(Date.now());
+        fs.writeFileSync(REQUEST_PATH, JSON.stringify({
+          id, username: clean, requestedAt: new Date().toISOString(), offset: 0, limit: 1
+        }, null, 2));
+
+        const deadline = Date.now() + REQUEST_TIMEOUT_MS;
+        const resp = await waitForResponse(id, deadline);
+
+        let row;
+        if (!resp || resp.status === 'error') {
+          row = { username: clean, count: null, month, error: resp?.error ?? 'timeout' };
+        } else {
+          let count = 0;
+          try {
+            const raw = JSON.parse(fs.readFileSync(RAW_TICKETS_PATH, 'utf8'));
+            count = raw.totalCount ?? raw.issues?.length ?? 0;
+          } catch { /* leave as 0 */ }
+          row = { username: clean, count, month };
+        }
+
+        rows.push(row);
+        res.write(JSON.stringify({ row }) + '\n');
+        console.log(`[guardian] team-overview: ${clean} → ${row.count ?? 'error'}`);
+      }
+
+      const result = { rows, cachedAt: new Date().toISOString() };
+      fs.writeFileSync(TEAM_OVERVIEW_PATH, JSON.stringify(result, null, 2));
+      res.write(JSON.stringify({ done: true, cachedAt: result.cachedAt }) + '\n');
+      res.end();
+    });
+    return;
+  }
+
+  // ── GET /learning/:username ───────────────────────────────────────────────────
+  const getLearningMatch = req.method === 'GET' && req.url.match(/^\/learning\/([A-Za-z0-9_@.-]+)$/);
+  if (getLearningMatch) {
+    const username = getLearningMatch[1];
+    let store = {};
+    try { store = JSON.parse(fs.readFileSync(USER_LEARNING_PATH, 'utf8')); } catch { /* no file yet */ }
+    const concepts = store[username]?.concepts ?? [];
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ concepts }));
+    return;
+  }
+
+  // ── POST /learning/:username ──────────────────────────────────────────────────
+  const postLearningMatch = req.method === 'POST' && req.url.match(/^\/learning\/([A-Za-z0-9_@.-]+)$/);
+  if (postLearningMatch) {
+    const username = postLearningMatch[1];
+    let body = '';
+    req.on('data', (chunk) => (body += chunk));
+    req.on('end', () => {
+      let concepts;
+      try { ({ concepts } = JSON.parse(body)); } catch {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Invalid JSON' }));
+        return;
+      }
+      let store = {};
+      try { store = JSON.parse(fs.readFileSync(USER_LEARNING_PATH, 'utf8')); } catch { /* new file */ }
+      store[username] = { concepts, updatedAt: new Date().toISOString() };
+      fs.writeFileSync(USER_LEARNING_PATH, JSON.stringify(store, null, 2));
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ status: 'saved', count: concepts.length }));
     });
     return;
   }

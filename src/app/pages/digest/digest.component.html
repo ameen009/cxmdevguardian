@@ -61,6 +61,9 @@
             }
 
             <footer class="card-foot">
+              @if (hasModuleMatch(sig.id)) {
+                <button type="button" class="understand-btn" (click)="navigateToGuide(sig)">? Understand</button>
+              }
               <a class="primary-btn" [href]="sig.externalUrl" target="_blank" rel="noopener">Open in {{ sig.source === 'jira' ? 'JIRA' : 'ServiceNow' }} →</a>
             </footer>
           </article>

@@ -255,6 +255,8 @@
 .card-foot {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
   margin-top: 0.4rem;
 }
 
@@ -271,6 +273,22 @@
 .primary-btn:hover {
   background: var(--accent-hover);
   color: white;
+}
+
+.understand-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.4rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-right: auto;
+}
+
+.understand-btn:hover {
+  background: #eef2f7;
 }
 
 @media (max-width: 700px) {

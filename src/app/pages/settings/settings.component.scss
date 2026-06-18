@@ -81,8 +81,23 @@
   border-radius: 6px;
 }
 
+.source-inactive {
+  opacity: 0.5;
+}
+
 .source-name {
   font-weight: 500;
+}
+
+.coming-soon {
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: #eef0f3;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+  font-weight: 400;
 }
 
 .toggle {
@@ -102,6 +117,10 @@
   border-color: var(--border);
 }
 
+.toggle:disabled {
+  cursor: not-allowed;
+}
+
 .card ul {
   margin: 0.4rem 0 0 1.1rem;
   padding: 0;
@@ -111,3 +130,170 @@
 .card ul li {
   margin-bottom: 0.3rem;
 }
+
+/* ── Team members ─────────────────────────────────────────── */
+
+.members-input {
+  width: 100%;
+  font-size: 0.85rem;
+  font-family: 'SF Mono', Menlo, monospace;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.members-input::placeholder { color: var(--muted); }
+.members-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.members-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.save-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.save-btn:hover { background: var(--accent-hover); }
+
+.saved-ok {
+  font-size: 0.82rem;
+  color: var(--cat-actionable);
+}
+
+/* ── Project path ─────────────────────────────────────────── */
+
+.path-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.path-input {
+  flex: 1;
+  font-size: 0.85rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: 'SF Mono', Menlo, monospace;
+}
+
+.path-input::placeholder { color: var(--muted); }
+.path-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.path-input:disabled { opacity: 0.6; }
+
+.scan-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.scan-btn:hover:not(:disabled) { background: var(--accent-hover); }
+.scan-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.scan-error {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  color: var(--cat-blocked);
+}
+
+.scan-ok {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  color: var(--cat-actionable);
+}
+
+/* ── Confirmation popup ───────────────────────────────────── */
+
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.confirm-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 1.75rem;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+.confirm-msg {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.confirm-msg strong {
+  display: block;
+  font-family: 'SF Mono', Menlo, monospace;
+  font-size: 0.82rem;
+  color: var(--accent);
+  margin: 0.25rem 0;
+  word-break: break-all;
+}
+
+.confirm-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.confirm-ok {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.confirm-ok:hover { background: var(--accent-hover); }
+
+.confirm-cancel {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.confirm-cancel:hover { background: #eef2f7; }

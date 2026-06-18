@@ -36,6 +36,7 @@
   </header>
 
   <nav class="tabnav">
+    <a routerLink="/home" routerLinkActive="active">Home</a>
     <a routerLink="/digest" routerLinkActive="active">
       Digest
       @if (stats().total > 0) {
@@ -43,6 +44,7 @@
       }
     </a>
     <a routerLink="/concepts" routerLinkActive="active">Concepts</a>
+    <a routerLink="/guide" routerLinkActive="active">Guide</a>
     <a routerLink="/settings" routerLinkActive="active">Settings</a>
   </nav>
 

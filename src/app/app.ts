@@ -29,8 +29,10 @@ export class App implements OnInit {
 
   ngOnInit(): void {
     this.digestService.loadDigest();
-    this.digestService.loadConcepts();
-    this.usernameInput.set(this.digestService.preferences().jiraUsername);
+    const username = this.digestService.preferences().jiraUsername;
+    this.digestService.loadUserLearning(username);
+    this.digestService.loadProjectMap();
+    this.usernameInput.set(username);
   }
 
   onUsernameInput(event: Event): void {

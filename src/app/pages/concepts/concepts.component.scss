@@ -1,5 +1,5 @@
 .page-head {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .page-head h2 {
@@ -22,107 +22,141 @@
   color: var(--muted);
 }
 
-.group {
-  margin-bottom: 1.75rem;
+/* ── Kanban board ─────────────────────────────────────────── */
+
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  align-items: start;
+  min-height: 300px;
 }
 
-.group-head {
+.column {
+  background: #f5f7fa;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 0.75rem;
+  overflow-y: auto;
+  max-height: calc(100dvh - 220px);
+  min-height: 120px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.column.drag-over {
+  border-color: var(--accent);
+  background: #eef2f7;
+}
+
+/* ── Column header ────────────────────────────────────────── */
+
+.col-head {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   margin: 0 0 0.75rem;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--muted);
 }
 
 .dot {
-  width: 0.6rem;
-  height: 0.6rem;
+  width: 0.55rem;
+  height: 0.55rem;
   border-radius: 50%;
   display: inline-block;
+  flex-shrink: 0;
 }
 
 .dot.confident { background: var(--cat-actionable); }
-.dot.learning { background: var(--p2); }
-.dot.new { background: var(--accent); }
+.dot.learning  { background: var(--p2); }
+.dot.new       { background: var(--accent); }
 
 .count {
-  background: #eef2f7;
+  background: #e2e8f0;
   color: var(--text);
-  padding: 0.05rem 0.5rem;
+  padding: 0.05rem 0.45rem;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
+  margin-left: auto;
 }
 
-.group-empty {
+.col-empty {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-style: italic;
-  margin: 0 0 0.5rem 1rem;
+  text-align: center;
+  padding: 1rem 0.5rem;
+  border: 1.5px dashed var(--border);
+  border-radius: 7px;
 }
 
-.concept {
+/* ── Concept card ─────────────────────────────────────────── */
+
+.concept-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.85rem 1rem;
-  margin-bottom: 0.6rem;
+  border-radius: 7px;
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 0.5rem;
+  cursor: grab;
+  user-select: none;
+  transition: box-shadow 0.12s, opacity 0.12s;
 }
 
-.concept h4 {
-  margin: 0 0 0.3rem;
-  font-size: 1rem;
+.concept-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.concept p {
-  margin: 0 0 0.6rem;
-  color: var(--text);
-  font-size: 0.9rem;
+.concept-card:active {
+  cursor: grabbing;
 }
 
-.concept footer {
+.concept-card.dragging {
+  opacity: 0.35;
+}
+
+.card-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
-  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
 }
 
-.seen {
-  font-size: 0.75rem;
-  color: var(--muted);
+.card-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
 }
 
-.actions {
-  display: flex;
-  gap: 0.4rem;
-}
-
-.actions button {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0.3rem 0.7rem;
+.drag-handle {
   font-size: 0.8rem;
-  cursor: pointer;
+  color: var(--muted);
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+  letter-spacing: -0.05em;
 }
 
-.actions button:hover {
-  background: #eef2f7;
+.card-oneliner {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.actions button.primary {
-  background: var(--accent);
-  color: white;
-  border-color: var(--accent);
-}
-
-.actions button.primary:hover {
-  background: var(--accent-hover);
+.card-date {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
 }
