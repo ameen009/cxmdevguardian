@@ -1,0 +1,102 @@
+{
+  "testuser": {
+    "concepts": [
+      {
+        "id": "c1",
+        "name": "Test",
+        "confidence": "new",
+        "lastSeenAt": "2026-01-01"
+      }
+    ],
+    "updatedAt": "2026-06-18T18:36:58.337Z"
+  },
+  "I575678": {
+    "concepts": [
+      {
+        "id": "concept-1781807864093-65c769slype",
+        "name": "Data Import/Export (impex)",
+        "oneLiner": "",
+        "confidence": "learning",
+        "lastSeenAt": "2026-06-18T18:37:45.937Z",
+        "relatedSignalIds": [
+          "sig-002"
+        ]
+      },
+      {
+        "id": "concept-1781807864093-zgt2rcx13e",
+        "name": "JIRA workflow hygiene",
+        "oneLiner": "",
+        "confidence": "confident",
+        "lastSeenAt": "2026-06-18T18:37:47.191Z",
+        "relatedSignalIds": [
+          "sig-002"
+        ]
+      }
+    ],
+    "updatedAt": "2026-06-18T18:40:26.761Z"
+  },
+  "I772735": {
+    "concepts": [
+      {
+        "id": "concept-1781807948937-m2kyaxpolv",
+        "name": "Internationalization (i18n)",
+        "oneLiner": "",
+        "confidence": "learning",
+        "lastSeenAt": "2026-06-18T18:39:11.535Z",
+        "relatedSignalIds": [
+          "sig-001"
+        ]
+      },
+      {
+        "id": "concept-1781807948937-bh9hrnjw6tg",
+        "name": "UI form fields",
+        "oneLiner": "",
+        "confidence": "confident",
+        "lastSeenAt": "2026-06-18T18:39:12.709Z",
+        "relatedSignalIds": [
+          "sig-001"
+        ]
+      },
+      {
+        "id": "concept-1781807948937-2jw1lkom9ad",
+        "name": "JIRA workflow",
+        "oneLiner": "",
+        "confidence": "new",
+        "lastSeenAt": "2026-06-18T18:39:08.937Z",
+        "relatedSignalIds": [
+          "sig-001"
+        ]
+      }
+    ],
+    "updatedAt": "2026-06-18T19:14:27.708Z"
+  },
+  "I075257": {
+    "concepts": [],
+    "updatedAt": "2026-06-18T19:10:46.958Z"
+  },
+  "I528373": {
+    "concepts": [
+      {
+        "id": "concept-1781809972390-qqjoj2e66v",
+        "name": "memory leak",
+        "oneLiner": "",
+        "confidence": "learning",
+        "lastSeenAt": "2026-06-18T19:12:56.162Z",
+        "relatedSignalIds": [
+          "sig-001"
+        ]
+      },
+      {
+        "id": "concept-1781809972390-p5e8xwqm05n",
+        "name": "browser memory profiling",
+        "oneLiner": "",
+        "confidence": "new",
+        "lastSeenAt": "2026-06-18T19:12:52.390Z",
+        "relatedSignalIds": [
+          "sig-001"
+        ]
+      }
+    ],
+    "updatedAt": "2026-06-18T19:13:11.545Z"
+  }
+}

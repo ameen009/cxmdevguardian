@@ -1,134 +1,101 @@
 {
-  "id": "1781720394452",
-  "username": "I543760",
-  "displayName": "Mahalingam, Elangumanan",
-  "fetchedAt": "2026-06-17T18:22:05.000Z",
-  "totalCount": 26,
+  "id": "1781810067708",
+  "username": "I575678",
+  "displayName": "Bari, Ameen",
+  "fetchedAt": "2026-06-18T19:14:51.000Z",
+  "totalCount": 5,
   "issues": [
     {
-      "id": "30825007",
-      "key": "STC4CMSPSNSURVEY-2503",
-      "summary": "External survey API - Design",
-      "status": { "name": "In Progress", "category": "In Progress", "color": "inprogress" },
-      "issue_type": { "name": "User Story" },
+      "id": "30814099",
+      "key": "STC4CMSPSNSURVEY-2497",
+      "summary": "Data impex - Sales Contract: Import",
+      "status": { "name": "Open", "category": "To Do", "color": "default" },
+      "issue_type": { "name": "Backlog Item" },
       "priority": { "name": "Medium" },
-      "assignee": { "display_name": "Mahalingam, Elangumanan", "name": "I543760", "email": "elangumanan.mahalingam@sap.com" },
-      "reporter": { "display_name": "Mahalingam, Elangumanan", "name": "I543760", "email": "elangumanan.mahalingam@sap.com" },
-      "created": "2026-06-02T04:38:04.000+0000",
-      "updated": "2026-06-13T17:39:29.000+0000",
+      "assignee": {
+        "display_name": "Bari, Ameen",
+        "name": "I575678",
+        "email": "ameen.bari@sap.com",
+        "avatar_url": "https://jira.tools.sap/secure/useravatar?avatarId=10432",
+        "key": "JIRAUSER377441"
+      },
+      "reporter": {
+        "display_name": "Bari, Ameen",
+        "name": "I575678",
+        "email": "ameen.bari@sap.com",
+        "avatar_url": "https://jira.tools.sap/secure/useravatar?avatarId=10432",
+        "key": "JIRAUSER377441"
+      },
+      "labels": [],
+      "created": "2026-06-01T13:48:51.000+0000",
+      "updated": "2026-06-18T04:46:18.000+0000",
       "_dates": {
-        "issue_key": "STC4CMSPSNSURVEY-2503",
-        "created": "2026-06-02T04:38:04.852000+00:00",
-        "updated": "2026-06-13T17:39:29.948000+00:00",
-        "current_status": "In Progress",
-        "status_changes": [
-          { "status": "Open", "entered_at": "2026-06-02T04:38:04.852000+00:00", "exited_at": "2026-06-09T07:20:09.571000+00:00", "duration_minutes": 10242, "duration_formatted": "7d 2h 42m" },
-          { "status": "Ready to Develop", "entered_at": "2026-06-09T07:20:09.571000+00:00", "exited_at": "2026-06-13T17:39:29.949000+00:00", "duration_minutes": 6259, "duration_formatted": "4d 8h 19m", "transitioned_by": "Mahalingam, Elangumanan" },
-          { "status": "In Progress", "entered_at": "2026-06-13T17:39:29.949000+00:00", "transitioned_by": "Mahalingam, Elangumanan" }
-        ],
-        "status_summary": [
-          { "status": "Open", "total_duration_minutes": 10242, "total_duration_formatted": "7d 2h 42m", "visit_count": 1 },
-          { "status": "Ready to Develop", "total_duration_minutes": 6259, "total_duration_formatted": "4d 8h 19m", "visit_count": 1 },
-          { "status": "In Progress", "total_duration_minutes": 0, "total_duration_formatted": "0m", "visit_count": 1 }
-        ]
+        "issue_key": "STC4CMSPSNSURVEY-2497",
+        "created": "2026-06-01T13:48:51.277000+00:00",
+        "updated": "2026-06-18T04:46:18.178000+00:00",
+        "current_status": "Open"
       }
     },
     {
-      "id": "30825887",
-      "key": "STC4CMSPSNSURVEY-2505",
-      "summary": "Perfect store UI implementation",
+      "id": "31130245",
+      "key": "STC4CMSPSNSURVEY-2542",
+      "summary": "Account Merge for Sales Contracts",
       "status": { "name": "Open", "category": "To Do", "color": "default" },
-      "issue_type": { "name": "User Story" },
+      "issue_type": { "name": "Backlog Item" },
       "priority": { "name": "Medium" },
-      "assignee": { "display_name": "Mahalingam, Elangumanan", "name": "I543760", "email": "elangumanan.mahalingam@sap.com" },
-      "reporter": { "display_name": "Mahalingam, Elangumanan", "name": "I543760", "email": "elangumanan.mahalingam@sap.com" },
-      "created": "2026-06-02T04:45:50.000+0000",
-      "updated": "2026-06-02T04:45:50.000+0000",
+      "assignee": {
+        "display_name": "Bari, Ameen",
+        "name": "I575678",
+        "email": "ameen.bari@sap.com",
+        "avatar_url": "https://jira.tools.sap/secure/useravatar?avatarId=10432",
+        "key": "JIRAUSER377441"
+      },
+      "reporter": {
+        "display_name": "Bari, Ameen",
+        "name": "I575678",
+        "email": "ameen.bari@sap.com",
+        "avatar_url": "https://jira.tools.sap/secure/useravatar?avatarId=10432",
+        "key": "JIRAUSER377441"
+      },
+      "labels": [],
+      "created": "2026-06-16T09:18:53.000+0000",
+      "updated": "2026-06-16T09:50:18.000+0000",
       "_dates": {
-        "issue_key": "STC4CMSPSNSURVEY-2505",
-        "created": "2026-06-02T04:45:50.700000+00:00",
-        "updated": "2026-06-02T04:45:50.700000+00:00",
-        "current_status": "Open",
-        "status_changes": [],
-        "status_summary": [
-          { "status": "Open", "total_duration_minutes": 0, "total_duration_formatted": "0m", "visit_count": 1 }
-        ]
+        "issue_key": "STC4CMSPSNSURVEY-2542",
+        "created": "2026-06-16T09:18:53.850000+00:00",
+        "updated": "2026-06-16T09:50:18.872000+00:00",
+        "current_status": "Open"
       }
     },
     {
-      "id": "30461869",
-      "key": "STC4CMSPSNSURVEY-2451",
-      "summary": "Crash- App crash while swiping the products in survey screen",
+      "id": "30814108",
+      "key": "STC4CMSPSNSURVEY-2499",
+      "summary": "QC create from Contract: GRPC",
       "status": { "name": "Open", "category": "To Do", "color": "default" },
-      "issue_type": { "name": "Bug" },
-      "priority": { "name": "High" },
-      "assignee": { "display_name": "Mahalingam, Elangumanan", "name": "I543760", "email": "elangumanan.mahalingam@sap.com" },
-      "reporter": { "display_name": "Ramesh, Priyanka", "name": "I765890", "email": "priyanka.ramesh@sap.com" },
-      "labels": ["Bug"],
-      "created": "2026-05-19T00:00:00.000+0000",
-      "updated": "2026-05-29T00:00:00.000+0000",
-      "_dates": {
-        "issue_key": "STC4CMSPSNSURVEY-2451",
-        "created": "2026-05-19T00:00:00.000000+00:00",
-        "updated": "2026-05-29T00:00:00.000000+00:00",
-        "current_status": "Open",
-        "status_changes": [
-          { "status": "Open", "entered_at": "2026-05-19T00:00:00.000000+00:00", "exited_at": "2026-05-20T00:00:00.000000+00:00", "duration_minutes": 1440 },
-          { "status": "Ready to Develop", "entered_at": "2026-05-20T00:00:00.000000+00:00", "exited_at": "2026-05-21T00:00:00.000000+00:00", "duration_minutes": 1440 },
-          { "status": "In Progress", "entered_at": "2026-05-21T00:00:00.000000+00:00", "exited_at": "2026-05-25T00:00:00.000000+00:00", "duration_minutes": 5760 },
-          { "status": "Ready to Develop", "entered_at": "2026-05-25T00:00:00.000000+00:00", "exited_at": "2026-05-29T00:00:00.000000+00:00", "duration_minutes": 5760 },
-          { "status": "Open", "entered_at": "2026-05-29T00:00:00.000000+00:00" }
-        ],
-        "status_summary": [
-          { "status": "Open", "total_duration_minutes": 1440, "total_duration_formatted": "1d", "visit_count": 2 },
-          { "status": "Ready to Develop", "total_duration_minutes": 7200, "total_duration_formatted": "5d", "visit_count": 2 },
-          { "status": "In Progress", "total_duration_minutes": 5760, "total_duration_formatted": "4d", "visit_count": 1 }
-        ]
-      }
-    },
-    {
-      "id": "28100000",
-      "key": "STC4CMSPSNSURVEY-1644",
-      "summary": "Performance Issue: Delay in Data Load on Surveys Work Center",
-      "status": { "name": "Open", "category": "To Do", "color": "default" },
-      "issue_type": { "name": "Bug" },
+      "issue_type": { "name": "Backlog Item" },
       "priority": { "name": "Medium" },
-      "assignee": { "display_name": "Mahalingam, Elangumanan", "name": "I543760", "email": "elangumanan.mahalingam@sap.com" },
-      "reporter": { "display_name": "Singh, Rajiv", "name": "I123456", "email": "rajiv.singh@sap.com" },
-      "created": "2025-10-22T04:28:42.000+0000",
-      "updated": "2026-05-29T05:34:23.000+0000",
+      "assignee": {
+        "display_name": "Bari, Ameen",
+        "name": "I575678",
+        "email": "ameen.bari@sap.com",
+        "avatar_url": "https://jira.tools.sap/secure/useravatar?avatarId=10432",
+        "key": "JIRAUSER377441"
+      },
+      "reporter": {
+        "display_name": "Bari, Ameen",
+        "name": "I575678",
+        "email": "ameen.bari@sap.com",
+        "avatar_url": "https://jira.tools.sap/secure/useravatar?avatarId=10432",
+        "key": "JIRAUSER377441"
+      },
+      "labels": [],
+      "created": "2026-06-01T13:52:52.000+0000",
+      "updated": "2026-06-01T13:54:39.000+0000",
       "_dates": {
-        "issue_key": "STC4CMSPSNSURVEY-1644",
-        "created": "2025-10-22T04:28:42.659000+00:00",
-        "updated": "2026-05-29T05:34:23.996000+00:00",
-        "current_status": "Open",
-        "status_changes": [],
-        "status_summary": [
-          { "status": "Open", "total_duration_minutes": 0, "total_duration_formatted": "0m", "visit_count": 1 }
-        ]
-      }
-    },
-    {
-      "id": "30100000",
-      "key": "STC4CMSPSNSURVEY-2376",
-      "summary": "Survey attachment navigation UI issue",
-      "status": { "name": "Open", "category": "To Do", "color": "default" },
-      "issue_type": { "name": "Bug" },
-      "priority": { "name": "High" },
-      "assignee": { "display_name": "Mahalingam, Elangumanan", "name": "I543760", "email": "elangumanan.mahalingam@sap.com" },
-      "reporter": { "display_name": "Kumar, Aditya", "name": "I234567", "email": "aditya.kumar@sap.com" },
-      "labels": ["Bug"],
-      "created": "2026-05-01T10:23:45.000+0000",
-      "updated": "2026-05-29T05:33:43.000+0000",
-      "_dates": {
-        "issue_key": "STC4CMSPSNSURVEY-2376",
-        "created": "2026-05-01T10:23:45.617000+00:00",
-        "updated": "2026-05-29T05:33:43.996000+00:00",
-        "current_status": "Open",
-        "status_changes": [],
-        "status_summary": [
-          { "status": "Open", "total_duration_minutes": 0, "total_duration_formatted": "0m", "visit_count": 1 }
-        ]
+        "issue_key": "STC4CMSPSNSURVEY-2499",
+        "created": "2026-06-01T13:52:52.357000+00:00",
+        "updated": "2026-06-01T13:54:39.344000+00:00",
+        "current_status": "Open"
       }
     }
   ]

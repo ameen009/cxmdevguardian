@@ -1,0 +1,55 @@
+<header class="page-head">
+  <button type="button" class="back-btn" (click)="goBack()">← Back</button>
+  <div class="head-text">
+    <h2>Understand this requirement</h2>
+    @if (title()) {
+      <p class="sub">{{ title() }}</p>
+    }
+  </div>
+</header>
+
+@switch (loadState()) {
+  @case ('loading') {
+    <div class="notepad loading">
+      <div class="spinner"></div>
+      <p>Generating explanation…</p>
+    </div>
+  }
+
+  @case ('error') {
+    <div class="notepad error">
+      <p><strong>Could not load explanation.</strong> {{ errorMsg() }}</p>
+      <button type="button" class="done-btn" (click)="goBack()">Go back</button>
+    </div>
+  }
+
+  @case ('done') {
+    <div class="notepad">
+      <div class="explanation">{{ explanation() }}</div>
+
+      @if (concepts().length > 0) {
+        <div class="concepts-section">
+          <span class="concepts-label">Concepts –</span>
+          <div class="concepts-pills">
+            @for (c of concepts(); track c) {
+              <button
+                type="button"
+                class="concept-pill"
+                [class.selected]="isSelected(c)"
+                (click)="toggleConcept(c)">
+                {{ c }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <footer class="guide-foot">
+      @if (selectedConcepts().size > 0) {
+        <span class="selected-hint">{{ selectedConcepts().size }} concept(s) will be added to your list</span>
+      }
+      <button type="button" class="done-btn" (click)="done()">Done</button>
+    </footer>
+  }
+}

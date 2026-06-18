@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import {
   Concept,
-  ConceptsStore,
   ConfidenceLevel,
   DeveloperMode,
   Digest,
@@ -22,6 +21,8 @@ const DEFAULT_PREFS: Preferences = {
   quietHours: null,
   mutedSources: [],
   jiraUsername: '',
+  projectPath: '/Users/I575678/IdeaProjects/cxm/modules',
+  teamMembers: '',
 };
 
 @Injectable({ providedIn: 'root' })
@@ -34,6 +35,25 @@ export class DigestService {
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
   readonly loadMoreState = signal<'idle' | 'running'>('idle');
+  readonly projectMap = signal<string | null>(null);
+  readonly projectMapState = signal<'idle' | 'loading' | 'loaded' | 'unavailable'>('idle');
+
+  readonly matchedSignalIds = computed<Set<string>>(() => {
+    const map = this.projectMap();
+    if (!map) return new Set<string>();
+    const mapLower = map.toLowerCase();
+    const result = new Set<string>();
+    for (const sig of this.visibleSignals()) {
+      const words = (sig.title + ' ' + sig.externalId)
+        .split(/\s+/)
+        .map((w) => w.replace(/[^a-z0-9]/gi, '').toLowerCase())
+        .filter((w) => w.length >= 4);
+      if (words.some((w) => mapLower.includes(w))) {
+        result.add(sig.id);
+      }
+    }
+    return result;
+  });
 
   readonly hasMore = computed(() => {
     const d = this.digest();
@@ -87,14 +107,32 @@ export class DigestService {
     }
   }
 
-  async loadConcepts(): Promise<void> {
+  async loadUserLearning(username: string): Promise<void> {
+    if (!username) {
+      this.concepts.set([]);
+      return;
+    }
     try {
       const data = await firstValueFrom(
-        this.http.get<ConceptsStore>('concepts.json', { responseType: 'json' })
+        this.http.get<{ concepts: Concept[] }>(`http://localhost:4201/learning/${encodeURIComponent(username)}`)
       );
-      this.concepts.set(data.concepts);
-    } catch (err) {
-      console.error(err);
+      this.concepts.set(data.concepts ?? []);
+    } catch {
+      this.concepts.set([]);
+    }
+  }
+
+  private async saveUserLearning(concepts: Concept[]): Promise<void> {
+    const username = this.preferences().jiraUsername;
+    if (!username) return;
+    try {
+      await firstValueFrom(
+        this.http.post(`http://localhost:4201/learning/${encodeURIComponent(username)}`, {
+          concepts,
+        })
+      );
+    } catch {
+      // non-fatal — concepts still in memory
     }
   }
 
@@ -103,7 +141,15 @@ export class DigestService {
   }
 
   setJiraUsername(username: string): void {
-    this.updatePrefs({ jiraUsername: username.trim() });
+    const trimmed = username.trim();
+    const prev = this.preferences().jiraUsername;
+    if (trimmed === prev) return;
+    // Save current user's concepts before switching
+    if (prev) {
+      this.saveUserLearning(this.concepts());
+    }
+    this.updatePrefs({ jiraUsername: trimmed });
+    this.loadUserLearning(trimmed);
   }
 
   setSeverityThreshold(threshold: Severity): void {
@@ -118,6 +164,55 @@ export class DigestService {
     this.updatePrefs({ mutedSources: next });
   }
 
+  setProjectPath(path: string): void {
+    this.updatePrefs({ projectPath: path.trim() });
+  }
+
+  setTeamMembers(members: string): void {
+    this.updatePrefs({ teamMembers: members });
+  }
+
+  async loadProjectMap(): Promise<void> {
+    this.projectMapState.set('loading');
+    try {
+      const data = await firstValueFrom(
+        this.http.get<{ content: string }>('http://localhost:4201/project-map')
+      );
+      this.projectMap.set(data.content);
+      this.projectMapState.set('loaded');
+    } catch {
+      this.projectMap.set(null);
+      this.projectMapState.set('unavailable');
+    }
+  }
+
+  async scanProject(projectPath: string): Promise<void> {
+    await firstValueFrom(
+      this.http.post('http://localhost:4201/scan-project', { projectPath })
+    );
+    await this.loadProjectMap();
+  }
+
+  addConceptsFromGuide(names: string[], signalId: string): void {
+    const existing = this.concepts();
+    const existingNames = new Set(existing.map((c) => c.name.toLowerCase()));
+    const newConcepts: Concept[] = names
+      .filter((n) => !existingNames.has(n.toLowerCase()))
+      .map((n) => ({
+        id: `concept-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        name: n,
+        oneLiner: '',
+        confidence: 'new' as ConfidenceLevel,
+        lastSeenAt: new Date().toISOString(),
+        relatedSignalIds: [signalId],
+      }));
+    if (newConcepts.length > 0) {
+      const merged = [...existing, ...newConcepts];
+      this.concepts.set(merged);
+      this.saveUserLearning(merged);
+    }
+  }
+
   markConcept(id: string, confidence: ConfidenceLevel): void {
     const updated = this.concepts().map((c) =>
       c.id === id
@@ -125,6 +220,7 @@ export class DigestService {
         : c
     );
     this.concepts.set(updated);
+    this.saveUserLearning(updated);
   }
 
   private updatePrefs(patch: Partial<Preferences>): void {
