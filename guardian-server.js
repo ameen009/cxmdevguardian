@@ -14,6 +14,7 @@ const RESPONSE_PATH = path.join(ROOT, '.guardian-response.json');
 const RAW_TICKETS_PATH = path.join(ROOT, '.guardian-raw-tickets.json');
 const DIGEST_PATH = path.join(ROOT, 'public', 'digest.json');
 const PROJECT_MAP_PATH = path.join(ROOT, 'project-map.md');
+const PROJECT_MAP_FILES_PATH = path.join(ROOT, 'project-map-files.json');
 const USER_LEARNING_PATH = path.join(ROOT, 'user-learning.json');
 const TEAM_OVERVIEW_PATH = path.join(ROOT, 'team-overview.json');
 
@@ -383,6 +384,43 @@ const server = http.createServer((req, res) => {
           return [...features].slice(0, 30); // cap per sub-package to keep prompt manageable
         }
 
+        // Collect entry-point file paths (controllers, domain services, event handlers, + app.component.ts)
+        function extractEntryFiles(modulePath) {
+          const files = [];
+
+          const javaBase = path.join(modulePath, 'src', 'main', 'java');
+          if (fs.existsSync(javaBase)) {
+            const isEntryFile = (name) =>
+              name.endsWith('Controller.java') ||
+              name.endsWith('Service.java') ||
+              name.endsWith('EventConsumer.java') ||
+              name.endsWith('EventListener.java') ||
+              name.endsWith('EventHandler.java');
+
+            // Skip directories that only contain infrastructure stubs (gRPC client wrappers)
+            const SKIP_JAVA_DIRS = new Set(['grpc', 'proto', 'generated', 'stub', 'stubs']);
+
+            const findEntries = (dir) => {
+              let entries;
+              try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+              for (const e of entries) {
+                if (e.isDirectory()) {
+                  if (!SKIP_JAVA_DIRS.has(e.name)) findEntries(path.join(dir, e.name));
+                } else if (isEntryFile(e.name)) {
+                  files.push(path.join(dir, e.name));
+                }
+              }
+            };
+            findEntries(javaBase);
+          }
+
+          // Angular: app.component.ts as the UI entry point
+          const appComponent = path.join(modulePath, 'src', 'app', 'app.component.ts');
+          if (fs.existsSync(appComponent)) files.push(appComponent);
+
+          return files;
+        }
+
         // Find the modules root — could be projectPath itself or projectPath/modules
         const modulesRoot = fs.existsSync(path.join(projectPath, 'modules'))
           ? path.join(projectPath, 'modules')
@@ -411,6 +449,22 @@ const server = http.createServer((req, res) => {
 
           moduleData.push({ module: mod, subPackages, features: [...allFeatures].slice(0, 40) });
         }
+
+        // Build entry-file index: module name → list of controller/component file paths
+        const moduleFiles = {};
+        for (const mod of topLevel) {
+          const modPath = path.join(modulesRoot, mod);
+          const subPackages = fs.readdirSync(modPath, { withFileTypes: true })
+            .filter(e => e.isDirectory() && !SKIP_DIRS.has(e.name))
+            .map(e => e.name);
+          const files = [];
+          for (const sub of subPackages) {
+            files.push(...extractEntryFiles(path.join(modPath, sub)));
+          }
+          files.push(...extractEntryFiles(modPath));
+          moduleFiles[mod] = [...new Set(files)].slice(0, 30);
+        }
+        fs.writeFileSync(PROJECT_MAP_FILES_PATH, JSON.stringify({ _projectPath: projectPath, ...moduleFiles }, null, 2));
 
         const projectName = path.basename(projectPath);
         const scanInput = moduleData.map(m =>
@@ -479,12 +533,41 @@ Rules:
         return;
       }
       try {
+        // Load candidate entry files — pre-filter to modules likely relevant to this ticket
+        let filesMap = null;
+        let storedProjectPath = '';
+        let candidateFilesContext = '';
+        if (fs.existsSync(PROJECT_MAP_FILES_PATH)) {
+          filesMap = JSON.parse(fs.readFileSync(PROJECT_MAP_FILES_PATH, 'utf8'));
+          storedProjectPath = filesMap._projectPath || '';
+        }
+        if (filesMap && projectMapContext) {
+          const ticketWords = (title + ' ' + (whyFlagged || '') + ' ' + (nextAction || ''))
+            .split(/\s+/)
+            .map(w => w.replace(/[^a-z0-9]/gi, '').toLowerCase())
+            .filter(w => w.length >= 4);
+          const allModules = Object.keys(filesMap).filter(k => k !== '_projectPath');
+          // Keep modules whose name or files match any ticket keyword
+          const relevant = allModules.filter(mod => {
+            const modLower = mod.toLowerCase();
+            return ticketWords.some(w => modLower.includes(w)) ||
+              (filesMap[mod] || []).some(f => ticketWords.some(w => f.toLowerCase().includes(w)));
+          });
+          // Fallback: include all modules if none matched (small project or generic ticket)
+          const candidates = relevant.length > 0 ? relevant : allModules.slice(0, 20);
+          const candidateLines = candidates.flatMap(mod => (filesMap[mod] ?? []).map(f => `${mod}: ${f}`));
+          if (candidateLines.length > 0) {
+            candidateFilesContext = candidateLines.join('\n');
+          }
+        }
+
         const prompt = `You are a senior developer explaining a JIRA ticket to a junior colleague. Be clear and practical — no code, only high-level concepts and context.
 
 JIRA Ticket: ${title}
 Why it was flagged: ${whyFlagged}
 Next action: ${nextAction}
 ${projectMapContext ? `\nProject module map (for context):\n${projectMapContext}` : ''}
+${candidateFilesContext ? `\nEntry-point files per module (absolute paths):\n${candidateFilesContext}` : ''}
 
 Write a 2–4 paragraph plain-English explanation covering:
 1. What this ticket is about and why it matters
@@ -493,15 +576,21 @@ Write a 2–4 paragraph plain-English explanation covering:
 
 Then list 3–7 short concept labels (e.g. "REST API", "Angular routing", "state management", "JIRA workflow").
 
+Also pick 5–15 short phrases or terms from your explanation text that represent important concepts, patterns, or domain terms worth highlighting for a junior developer. These MUST be verbatim substrings of the explanation text — copy them exactly as they appear.
+
+If entry-point files are provided, return up to 2 file paths from DIFFERENT modules than the one this ticket belongs to — files where the same feature is already implemented as a reference. Only include a file if its filename directly reflects the feature being asked about. If no file in the list has a clearly matching name, return an empty array. Return only absolute paths exactly as given.
+
 Respond with ONLY valid JSON — no markdown, no preamble:
 {
   "explanation": "<2–4 paragraphs>",
-  "concepts": ["concept1", "concept2"]
+  "concepts": ["concept1", "concept2"],
+  "highlights": ["exact phrase from explanation", "another exact phrase"],
+  "entryFiles": ["/absolute/path/to/RelevantController.java"]
 }`;
 
         const message = await client.messages.create({
           model: process.env.ANTHROPIC_MODEL || 'claude-sonnet-latest',
-          max_tokens: 2048,
+          max_tokens: 4096,
           messages: [{ role: 'user', content: prompt }],
         });
         const raw = message.content[0]?.text || '';
@@ -510,6 +599,37 @@ Respond with ONLY valid JSON — no markdown, no preamble:
         const lastBrace = stripped.lastIndexOf('}');
         const jsonText = firstBrace !== -1 ? stripped.slice(firstBrace, lastBrace + 1) : stripped;
         const result = JSON.parse(jsonText);
+
+        // Strip project path prefix to show relative paths
+        const prefix = storedProjectPath ? storedProjectPath.replace(/\/?$/, '/') : '';
+        if (Array.isArray(result.entryFiles) && prefix) {
+          result.entryFiles = result.entryFiles.map(f => f.replace(prefix, ''));
+        } else if (!Array.isArray(result.entryFiles)) {
+          result.entryFiles = [];
+        }
+
+        // Strict server-side check: only keep files whose basename shares a specific feature keyword
+        // with the ticket title — prevents Claude returning loosely related files.
+        // Excludes generic/common words (contract, order, quote, service, sales, module, impl, base, common).
+        if (result.entryFiles.length > 0) {
+          const GENERIC = new Set(['contract','contracts','order','orders','quote','quotes','service',
+            'services','sales','module','common','base','impl','manager','handler','helper','util','rest','api']);
+          const titleKeywords = title
+            .split(/[\s\-_/]+/)
+            .map(w => w.replace(/[^a-z0-9]/gi, '').toLowerCase())
+            .filter(w => w.length >= 4 && !GENERIC.has(w));
+          if (titleKeywords.length > 0) {
+            result.entryFiles = result.entryFiles.filter(f => {
+              const basename = path.basename(f).replace(/[^a-z0-9]/gi, '').toLowerCase();
+              return titleKeywords.some(kw => basename.includes(kw));
+            });
+          } else {
+            // All title words were generic — can't validate, return empty to be safe
+            result.entryFiles = [];
+          }
+        }
+        delete result.moduleRefs;
+
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify(result));
       } catch (err) {
@@ -562,7 +682,7 @@ Respond with ONLY valid JSON — no markdown, no preamble:
 
         const id = String(Date.now());
         fs.writeFileSync(REQUEST_PATH, JSON.stringify({
-          id, username: clean, requestedAt: new Date().toISOString(), offset: 0, limit: 1
+          id, username: clean, requestedAt: new Date().toISOString(), offset: 0, limit: 1, countOnly: true
         }, null, 2));
 
         const deadline = Date.now() + REQUEST_TIMEOUT_MS;
@@ -595,6 +715,47 @@ Respond with ONLY valid JSON — no markdown, no preamble:
 
   // ── GET /learning/:username ───────────────────────────────────────────────────
   const getLearningMatch = req.method === 'GET' && req.url.match(/^\/learning\/([A-Za-z0-9_@.-]+)$/);
+
+  // ── POST /team-overview/retry/:username ───────────────────────────────────────
+  const retryMatch = req.method === 'POST' && req.url.match(/^\/team-overview\/retry\/([A-Za-z0-9_@.-]+)$/);
+  if (retryMatch) {
+    const username = retryMatch[1];
+    const month = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' });
+
+    (async () => {
+      const id = String(Date.now());
+      fs.writeFileSync(REQUEST_PATH, JSON.stringify({
+        id, username, requestedAt: new Date().toISOString(), offset: 0, limit: 1, countOnly: true, forceRefresh: true
+      }, null, 2));
+
+      const deadline = Date.now() + REQUEST_TIMEOUT_MS;
+      const resp = await waitForResponse(id, deadline);
+
+      let row;
+      if (!resp || resp.status === 'error') {
+        row = { username, count: null, month, error: resp?.error ?? 'timeout' };
+      } else {
+        let count = 0;
+        try {
+          const raw = JSON.parse(fs.readFileSync(RAW_TICKETS_PATH, 'utf8'));
+          count = raw.totalCount ?? raw.issues?.length ?? 0;
+        } catch { /* leave as 0 */ }
+        row = { username, count, month };
+      }
+
+      // Update the cached file — replace this user's row
+      let store = { rows: [], cachedAt: null };
+      try { store = JSON.parse(fs.readFileSync(TEAM_OVERVIEW_PATH, 'utf8')); } catch { /* new */ }
+      const idx = store.rows.findIndex((r) => r.username === username);
+      if (idx >= 0) store.rows[idx] = row; else store.rows.push(row);
+      store.cachedAt = new Date().toISOString();
+      fs.writeFileSync(TEAM_OVERVIEW_PATH, JSON.stringify(store, null, 2));
+
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ row, cachedAt: store.cachedAt }));
+    })();
+    return;
+  }
   if (getLearningMatch) {
     const username = getLearningMatch[1];
     let store = {};

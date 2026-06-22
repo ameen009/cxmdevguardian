@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, ViewChild, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { DigestService } from '../../services/digest.service';
 import { ConfidenceLevel } from '../../models/digest.model';
@@ -16,6 +16,10 @@ export class ConceptsComponent {
   readonly concepts = this.digestService.concepts;
   readonly draggingId = signal<string | null>(null);
   readonly dragOverCol = signal<ConfidenceLevel | null>(null);
+  readonly adding = signal(false);
+  readonly newConceptName = signal('');
+
+  @ViewChild('addInput') addInputRef!: ElementRef<HTMLInputElement>;
 
   readonly grouped = computed(() => {
     const all = this.concepts();
@@ -68,6 +72,28 @@ export class ConceptsComponent {
 
   isOver(col: ConfidenceLevel): boolean {
     return this.dragOverCol() === col;
+  }
+
+  remove(id: string): void {
+    this.digestService.removeConcept(id);
+  }
+
+  startAdding(): void {
+    this.adding.set(true);
+    this.newConceptName.set('');
+    setTimeout(() => this.addInputRef?.nativeElement.focus(), 0);
+  }
+
+  confirmAdd(): void {
+    const name = this.newConceptName().trim();
+    if (name) this.digestService.addConceptManually(name);
+    this.adding.set(false);
+    this.newConceptName.set('');
+  }
+
+  cancelAdd(): void {
+    this.adding.set(false);
+    this.newConceptName.set('');
   }
 
   dateLabel(col: ConfidenceLevel): string {

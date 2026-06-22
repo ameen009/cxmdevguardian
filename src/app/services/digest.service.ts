@@ -21,9 +21,23 @@ const DEFAULT_PREFS: Preferences = {
   quietHours: null,
   mutedSources: [],
   jiraUsername: '',
-  projectPath: '/Users/I575678/IdeaProjects/cxm/modules',
+  projectPath: '/Users/I575678/IdeaProjects/cxm',
   teamMembers: '',
 };
+
+export interface TeamRow {
+  username: string;
+  count: number | null;
+  month: string;
+  error?: string;
+  pending?: boolean;
+  retrying?: boolean;
+}
+
+export interface TeamOverview {
+  rows: TeamRow[];
+  cachedAt: string | null;
+}
 
 @Injectable({ providedIn: 'root' })
 export class DigestService {
@@ -37,6 +51,10 @@ export class DigestService {
   readonly loadMoreState = signal<'idle' | 'running'>('idle');
   readonly projectMap = signal<string | null>(null);
   readonly projectMapState = signal<'idle' | 'loading' | 'loaded' | 'unavailable'>('idle');
+
+  readonly teamOverview = signal<TeamOverview>({ rows: [], cachedAt: null });
+  readonly teamRefreshState = signal<'idle' | 'running' | 'error'>('idle');
+  readonly teamRefreshError = signal('');
 
   readonly matchedSignalIds = computed<Set<string>>(() => {
     const map = this.projectMap();
@@ -193,6 +211,87 @@ export class DigestService {
     await this.loadProjectMap();
   }
 
+  async loadTeamOverview(): Promise<void> {
+    try {
+      const res = await fetch('http://localhost:4201/team-overview');
+      const data: TeamOverview = await res.json();
+      this.teamOverview.set(data);
+    } catch { /* no cache yet */ }
+  }
+
+  async refreshTeamOverview(): Promise<void> {
+    const members = (this.preferences().teamMembers ?? '')
+      .split(',').map((s) => s.trim()).filter(Boolean);
+    if (members.length === 0) return;
+
+    this.teamRefreshState.set('running');
+    this.teamRefreshError.set('');
+    this.teamOverview.update((ov) => ({
+      rows: members.map((u) => ({ username: u, count: null, month: '', pending: true })),
+      cachedAt: ov.cachedAt,
+    }));
+
+    try {
+      const res = await fetch('http://localhost:4201/team-overview/refresh', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ members }),
+      });
+      if (!res.ok || !res.body) throw new Error(`Server error ${res.status}`);
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() ?? '';
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const msg = JSON.parse(line);
+          if (msg.row) {
+            this.teamOverview.update((ov) => ({
+              ...ov,
+              rows: ov.rows.map((r) =>
+                r.username === msg.row.username ? { ...msg.row, pending: false } : r
+              ),
+            }));
+          }
+          if (msg.done) {
+            this.teamOverview.update((ov) => ({ ...ov, cachedAt: msg.cachedAt }));
+          }
+        }
+      }
+      this.teamRefreshState.set('idle');
+    } catch (err: any) {
+      this.teamRefreshError.set(err?.message ?? 'Refresh failed');
+      this.teamRefreshState.set('error');
+      setTimeout(() => this.teamRefreshState.set('idle'), 4000);
+    }
+  }
+
+  async retryTeamMember(username: string): Promise<void> {
+    this.teamOverview.update((ov) => ({
+      ...ov,
+      rows: ov.rows.map((r) => r.username === username ? { ...r, retrying: true, error: undefined } : r),
+    }));
+    try {
+      const res = await fetch(`http://localhost:4201/team-overview/retry/${encodeURIComponent(username)}`, { method: 'POST' });
+      const data: { row: TeamRow; cachedAt: string } = await res.json();
+      this.teamOverview.update((ov) => ({
+        cachedAt: data.cachedAt,
+        rows: ov.rows.map((r) => r.username === username ? { ...data.row, retrying: false } : r),
+      }));
+    } catch {
+      this.teamOverview.update((ov) => ({
+        ...ov,
+        rows: ov.rows.map((r) => r.username === username ? { ...r, retrying: false, error: 'timeout' } : r),
+      }));
+    }
+  }
+
   addConceptsFromGuide(names: string[], signalId: string): void {
     const existing = this.concepts();
     const existingNames = new Set(existing.map((c) => c.name.toLowerCase()));
@@ -213,12 +312,36 @@ export class DigestService {
     }
   }
 
+  addConceptManually(name: string): void {
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    const existing = this.concepts();
+    if (existing.some((c) => c.name.toLowerCase() === trimmed.toLowerCase())) return;
+    const concept: Concept = {
+      id: `concept-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      name: trimmed,
+      oneLiner: '',
+      confidence: 'new',
+      lastSeenAt: new Date().toISOString(),
+      relatedSignalIds: [],
+    };
+    const merged = [...existing, concept];
+    this.concepts.set(merged);
+    this.saveUserLearning(merged);
+  }
+
   markConcept(id: string, confidence: ConfidenceLevel): void {
     const updated = this.concepts().map((c) =>
       c.id === id
         ? { ...c, confidence, lastSeenAt: new Date().toISOString() }
         : c
     );
+    this.concepts.set(updated);
+    this.saveUserLearning(updated);
+  }
+
+  removeConcept(id: string): void {
+    const updated = this.concepts().filter((c) => c.id !== id);
     this.concepts.set(updated);
     this.saveUserLearning(updated);
   }

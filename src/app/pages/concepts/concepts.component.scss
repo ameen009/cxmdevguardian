@@ -1,5 +1,22 @@
 .page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
   margin-bottom: 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.head-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.head-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 0.15rem;
 }
 
 .page-head h2 {
@@ -144,6 +161,33 @@
   letter-spacing: -0.05em;
 }
 
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.delete-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.concept-card:hover .delete-btn {
+  opacity: 1;
+}
+
+.delete-btn:hover {
+  color: #e53e3e;
+  border-color: #e53e3e;
+}
+
 .card-oneliner {
   margin: 0 0 0.35rem;
   font-size: 0.78rem;
@@ -159,4 +203,73 @@
   display: block;
   font-size: 0.7rem;
   color: var(--muted);
+}
+
+/* ── Add concept ──────────────────────────────────────────── */
+
+.add-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.45rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.add-btn:hover {
+  background: var(--accent-hover);
+}
+
+.add-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.add-input {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--surface);
+  outline: none;
+  width: 180px;
+}
+
+.add-input:focus {
+  border-color: var(--accent);
+}
+
+.add-confirm-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-confirm-btn:hover {
+  background: var(--accent-hover);
+}
+
+.add-cancel-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.add-cancel-btn:hover {
+  background: #eef2f7;
+  color: var(--text);
 }
