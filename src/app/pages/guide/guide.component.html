@@ -25,7 +25,18 @@
 
   @case ('done') {
     <div class="notepad">
-      <div class="explanation">{{ explanation() }}</div>
+      <div class="explanation" [innerHTML]="highlightedExplanation()"></div>
+
+      @if (entryFiles().length > 0) {
+        <div class="entry-files-section">
+          <span class="entry-files-label">Reference implementation –</span>
+          <div class="entry-files-list">
+            @for (f of entryFiles(); track f) {
+              <span class="entry-file-chip" [title]="f">{{ f }}</span>
+            }
+          </div>
+        </div>
+      }
 
       @if (concepts().length > 0) {
         <div class="concepts-section">

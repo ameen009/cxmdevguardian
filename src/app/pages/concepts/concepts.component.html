@@ -1,6 +1,27 @@
 <header class="page-head">
-  <h2>Your concepts</h2>
-  <p class="sub">Drag cards between columns as your understanding grows.</p>
+  <div class="head-left">
+    <h2>Your concepts</h2>
+    <p class="sub">Drag cards between columns as your understanding grows.</p>
+  </div>
+  <div class="head-right">
+    @if (adding()) {
+      <div class="add-form">
+        <input
+          #addInput
+          class="add-input"
+          type="text"
+          placeholder="Concept name…"
+          [value]="newConceptName()"
+          (input)="newConceptName.set($any($event.target).value)"
+          (keydown.enter)="confirmAdd()"
+          (keydown.escape)="cancelAdd()" />
+        <button type="button" class="add-confirm-btn" (click)="confirmAdd()">Add</button>
+        <button type="button" class="add-cancel-btn" (click)="cancelAdd()">✕</button>
+      </div>
+    } @else {
+      <button type="button" class="add-btn" (click)="startAdding()">+ Add concept</button>
+    }
+  </div>
 </header>
 
 @if (concepts().length === 0) {
@@ -45,6 +66,9 @@
             }
 
             <span class="card-date">{{ dateLabel(col.key) }} {{ c.lastSeenAt | date: 'mediumDate' }}</span>
+            <div class="card-footer">
+              <button type="button" class="delete-btn" title="Remove concept" (click)="remove(c.id)">✕ Remove</button>
+            </div>
           </article>
         }
       </div>

@@ -48,8 +48,11 @@
             <tr>
               <td class="username">{{ row.username }}</td>
               <td class="count" [class.error-count]="row.error">
-                @if (row.pending) { <span class="fetching-dot">…</span> }
-                @else if (row.error) { <span class="err-badge">error</span> }
+                @if (row.pending || row.retrying) { <span class="fetching-dot">…</span> }
+                @else if (row.error) {
+                  <span class="err-badge">error</span>
+                  <button type="button" class="retry-btn" (click)="retryUser(row.username)" title="Retry">↻</button>
+                }
                 @else { {{ row.count }} }
               </td>
               <td class="month">{{ row.pending ? '' : row.month }}</td>

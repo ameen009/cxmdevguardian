@@ -7,169 +7,169 @@
 | admin | Administration | admin configuration, search |
 | agent-inbox | Agent Inbox | assignment, event handling |
 | agentdesk | Agent Desktop | session management, interaction types, entity configuration |
-| ai-agent | AI Agent | conversation, session, RAG, ingestion, test cases, event handling |
+| ai-agent | AI Agent | conversation, session, ingestion, RAG, test cases, event handling |
 | ai-core | AI Core | embeddings |
-| amazon-connect | Telephony Integration | gRPC bridge, Amazon Connect integration |
-| analytics | Analytics | SAC integration, story management, user sync, KPI monitoring, demo data |
+| amazon-connect | Telephony | CTI integration, gRPC bridge |
+| analytics | Analytics | story management, SAC integration, user sync, metadata reconciliation, KPI, widget |
 | analytics-insight | Analytics | KPI results |
-| appointment | Appointment | party roles, responsibility, document types, status, priority, configuration, create-with-reference, gRPC |
-| approval | Approval | process definition, approval workflow, task center, reason codes, notification, data privacy, search |
+| appointment | Appointment | party roles, responsibility, document types, status, priority, create-with-reference, search |
+| approval | Approval | process definition, approval workflow, task center, notification, reason codes, data privacy |
 | argo-dummy | Infrastructure | (none) |
-| audit | Audit | audit log, application log, archive, retention |
-| batch | Batch | batch processing, event handling |
-| bdf-enabler | Data Federation | data outbound, data subscription, tenant management |
-| build-apps-setup | Platform Setup | build apps configuration |
+| audit | Audit | audit logging, archive, retention, application log, read service |
+| batch | Batch | async batch, batch events |
+| bdf-enabler | Data Foundation | data outbound, data subscription, tenant management |
+| build-apps-setup | Platform | build apps setup |
 | builtin-support | Support | enable now, tenant gRPC |
-| business-alerts | Business Alerts | alert groups, alert types, job scheduling, event handling |
-| business-document | Business Document | document layout, document versioning, impex, text management, document control, configuration package |
-| business-expression | Business Expression | expression evaluation, decision tables, event handling, gRPC, mock server |
+| business-alerts | Alerting | alert groups, alert types, job scheduling, event handling |
+| business-document | Document | document design, layout, versioning, impex, text, approval, create-with-reference |
+| business-expression | Rules Engine | expression evaluation, decision tables, versioning, event handling |
 | business-partner | Master Data | archive |
 | c4c-ticket | C4C Integration | ticket replication, IAM delegate |
-| c4cadapter | C4C Integration | replication, outbound adapter |
+| c4cadapter | C4C Integration | outbound replication |
 | c4ces | C4C Integration | C4CES integration |
-| cadence | Sales Cadence | cadence design, activity cadence, sales unit, proposals, event handling |
-| calendar | Calendar | holiday calendar, working day calendar, event color configuration, general settings, mock server |
-| call-list | Call List | call list participants, target groups, end-of-purpose, responsibility, search |
-| campaign | Campaign | campaign interaction, execution runs, code lists, configuration, inbound/outbound interaction, gRPC |
-| case | Case Management | case flow, case template, item management, responsibility, data privacy, status schema, document types, approval workflow |
-| channel | Channel | MTA provider, email inbound/outbound, IMAP, channel configuration |
-| chat | Chat | chat interaction, data privacy, note delegate, IAM delegate, gRPC |
-| chatbot | Chatbot | NLP, chatbot service |
-| claim | Claim | claim types, end-of-purpose retention, IAM delegate |
-| code-list-restrictions | Code Lists | code list management, translation, custom code lists, enrichment gRPC |
-| config | Configuration | configuration service, gRPC |
-| configuration-package | Configuration Package | package versioning, impex, document flow, artifact management, cross-cluster publishing |
-| coral | UI Framework | advanced filter, UI component library |
-| crm-engagement-context | Engagement Context | entity configuration, ingestion, read/write service |
+| cadence | Sales | cadence design, proposals, events, sales unit |
+| calendar | Calendar | holiday calendar, working day calendar, event color configuration, general settings, search |
+| call-list | Sales | call list categories, participants, target groups, responsibility, data privacy, search |
+| campaign | Campaign | campaign execution, interaction, code lists, configuration, outbound/inbound, search |
+| case | Service | case flow, case templates, item management, responsibility, data privacy, AI agent, approval, search |
+| channel | Channel | MTA provider, email inbound/outbound, IMAP |
+| chat | Chat | chat interaction, data privacy, notes, IAM delegate, search |
+| chatbot | Chatbot | NLP, integration |
+| claim | Service | claim types, data privacy, retention |
+| code-list-restrictions | Configuration | code list, translations, custom code list, enrichment |
+| config | Configuration | configuration, gRPC |
+| configuration-package | Configuration | package management, versioning, impex, cross-cluster, artifact types |
+| coral | UI Framework | advanced filter, UI components |
+| crm-engagement-context | Engagement | entity config, ingest, read/write services |
 | cti | CTI | contact center, configuration, gRPC |
-| custom-service-bridge | Extensibility | agent orchestration, MCP service |
-| customer360 | Customer 360 | S4HANA integration, signals, key metrics, data privacy, preferences, C4C integration |
-| data-impex | Data Import/Export | data impex monitor, initial load, event notification |
-| data-xpel | Data Export | producer library |
+| custom-service-bridge | AI/Extensibility | agent orchestration, MCP bridge |
+| customer360 | Customer Intelligence | 360 insights, key metrics, S4HANA integration, signals, data privacy, KPI |
+| data-impex | Data Management | import/export, monitoring, landing |
+| data-xpel | Data | data producer |
 | dataprotectionprivacy | Data Privacy | DPP disclosure, retention |
 | dbmigration | Infrastructure | database migration |
-| delivery-manager | DevOps | deployment, scanning, provisioning, notifications, IAM, Kubernetes |
+| delivery-manager | Platform | deployment management, provisioning, scanning, notifications, Kubernetes |
 | digital-selling-workspace | Sales | workspace UI |
-| document | Document Management | document types, search, thumbnails, scanning, archiving, gRPC, embeddings |
-| document-extraction | Document Extraction | AI extraction, template management, schema, configuration |
-| document-flow | Document Flow | document flow, related entities, gRPC, event service |
+| document | Document | document management, search, scanning, thumbnails, archiving, embeddings, gRPC |
+| document-extraction | Document | extraction, templates, catalog, schema, configuration |
+| document-flow | Document | document flow, related entities, gRPC |
 | end-user-feedback | Feedback | survey types |
-| enrichment | Enrichment | enrichment registry, gRPC |
-| esm-ai-core | ESM AI | AI core service |
-| esm-common | ESM Common | condition rules, backend integration, evaluation, iFlow configuration |
-| esm-finance | ESM Finance | finance metadata |
-| event-bridge | Event Bridge | outbound events, broker configuration, custom inbound, monitoring |
-| events | Event Infrastructure | event consumer, event monitoring, event service, operator |
+| enrichment | Enrichment | registry, enrichment gRPC |
+| esm-ai-core | AI | AI core service |
+| esm-common | ESM | condition evaluation, rules, iFlow integration, gRPC |
+| esm-finance | ESM | finance metadata |
+| event-bridge | Integration | outbound events, broker config, custom inbound, monitoring |
+| events | Eventing | event consumer, event monitoring, event service, operator |
 | example | Example | (none) |
-| extensibility | Extensibility | custom objects, assignment rules, page layouts, flex mashup, dynamic rules |
-| extensibility-demo | Extensibility Demo | demo account, MCP client |
+| extensibility | Extensibility | custom objects, assignment rules, page layouts, flex mashup, workspace |
+| extensibility-demo | Extensibility | demo account, MCP client |
 | external-navigation | Navigation | external navigation, gRPC |
-| external-replica | External Replica | service order replica, service quotation replica |
-| feature-enablement | Feature Management | customer feature flags |
-| feedback | Feedback | feedback definition, data privacy, flow configuration, response management, gRPC |
-| flags-favorites-tags | User Preferences | flags, favorites, tags, search |
-| form | Form | form design, form versioning, form layout, impex, controls, configuration package |
-| groupware-ssi | Groupware | SSI integration, OEM tenant provisioning |
-| homepage-infra | Homepage | homepage service, admin |
-| hyper-notes | Notes | note types, host mappings, note replication, gRPC |
-| i18n | Internationalization | country, currency, language, timezone, phone number, fiscal period, exchange rates, gRPC |
-| iac | Infrastructure | Kubernetes, Kafka, Mongo, Istio, observability, secrets, monitoring |
-| iam | Identity & Access | user management, roles, OAuth, SAML, OIDC, SCIM, certificates, security policy |
-| iceberg | Data Platform | Iceberg gRPC |
-| insights | Insights | highlights, signals, key metrics, pre-visit summary, data privacy, account synopsis |
-| insights360 | Insights | 360 metrics, last interaction, product insights, job scheduling |
-| integration | Integration | data connector, communication configuration, outbound sync, event monitoring, receiver determination |
-| interaction-email | Email Interaction | email interaction, search, notification, data correction |
-| job-scheduler | Job Scheduling | job scheduling, Kubernetes jobs, gRPC, run management |
-| knowledgebase | Knowledge Base | articles, solution base, provider management |
-| language-adaptation | Localization | business document translation, code list adaptation, form adaptation |
-| lead | Lead | party processing, responsibility, item management, data privacy, enrichment, search, create-with-reference |
-| letter-interaction | Letter Interaction | letter interaction, data privacy, IAM delegate, gRPC |
-| library | Library | library management, MIME configuration |
-| mashup | Mashup | mashup authoring, repository |
-| mdi-adapter | MDI Integration | MDI replication, event gRPC |
-| metadata | Metadata | metadata data service, gRPC |
-| ml-aiagent-enabler | ML/AI | AI agent tools, execution config, credential management, gRPC |
-| ml-biz-interaction-insight | ML/AI | interaction insights, GenAI admin settings, event handling |
-| ml-buy-intent-insight | ML/AI | buy intent data, enrichment job |
-| ml-categorizer | ML/AI | case type detection, category mapping, training data, priority detection |
-| ml-cner | ML/AI | named entity recognition, entity extraction, GenAI settings |
-| ml-digital-assistant | ML/AI | digital assistant, tenant mapping, admin settings |
-| ml-duplicate-check | ML/AI | duplicate check, admin settings, event handling |
-| ml-nba | ML/AI | next best action results |
-| ml-nlp-foundation | ML/AI | text summarization, profanity, GenAI case/opportunity summary, gRPC |
-| ml-nlp-topic-analyzer | ML/AI | topic analysis, training data, event handling |
-| ml-recommendation | ML/AI | email draft recommendation, product recommendation, similar case, training data |
-| ml-scenario-mngmnt | ML/AI | GenAI scenarios, BYOS inference, scenario registry, prompt extensions, gRPC |
-| ml-scoring | ML/AI | lead/opportunity scoring, training data, event handling |
-| mobile | Mobile | admin, metadata |
-| monitoring | Monitoring | DB monitoring, control panel |
-| msteams | MS Teams | MS Teams integration, auth, graph, chat |
-| n-protos | gRPC Stubs | master data, business partner, territory, product, org unit stubs |
-| notification | Notification | notifications, notification counter, event handling |
-| number-range | Number Range | number range configuration, mock server |
-| onboarding | Onboarding | onboarding UI |
-| opportunity | Opportunity | party processing, approval workflow, forecast, responsibility, item management, document flow, create-with-reference, gRPC |
-| output-management | Output Management | template management, decision table mapping, output rules, gRPC |
-| perfect-store | Perfect Store | store valuation, point of engagement, engagement map, IAM delegate |
-| person-interaction | Person Interaction | person interaction, data privacy, note delegate, IAM delegate, gRPC |
-| phone | Phone | phone interaction, data privacy, note delegate, product metrics |
-| pricing | Pricing | pricing calculation, condition types, pricing procedures, master data replication, customization, gRPC |
+| external-replica | Integration | service order replica, service quotation replica |
+| feature-enablement | Platform | customer feature flags |
+| feedback | Feedback | feedback definition, flow configuration, data privacy, gRPC |
+| flags-favorites-tags | UX | flags, favorites, tags, search |
+| form | Form | form design, layout, versioning, impex, variants, controls |
+| groupware-ssi | Integration | groupware SSI, OEM tenant provisioning |
+| homepage-infra | Shell | homepage, admin UI |
+| hyper-notes | Notes | note types, replication, host type mapping, search |
+| i18n | Internationalization | country, currency, language, timezone, phone number, fiscal period, exchange rate |
+| iac | Infrastructure | Kubernetes, Kafka, monitoring, Istio, AWS, secrets |
+| iam | IAM | users, roles, OAuth, SAML, OIDC, SCIM, certificates, secure store |
+| iceberg | Data | iceberg gRPC |
+| insights | Insights | highlights, signals, key metrics, data privacy, account hierarchy, AI summary |
+| insights360 | Insights | 360 metrics, last interaction, product insights, job |
+| integration | Integration | data connector, communication configuration, event monitoring, outbound sync, receiver determination |
+| interaction-email | Email | email interaction, notifications, search |
+| job-scheduler | Platform | job scheduling, Kubernetes jobs, runs, gRPC |
+| knowledgebase | Knowledge | articles, solution base, provider configuration |
+| language-adaptation | Localization | business document, code list, form, message adaptation |
+| lead | Sales | party processing, responsibility, items, data privacy, duplicate check, enrichment, search |
+| letter-interaction | Interaction | letter interaction, data privacy, notes, IAM delegate, search |
+| library | Content | library management, MIME configuration, search |
+| mashup | UI | mashup authoring, repository |
+| mdi-adapter | Master Data | MDI integration, event gRPC |
+| metadata | Platform | metadata data service, gRPC |
+| ml-aiagent-enabler | AI | AI agent tools, configuration, traces, event handling |
+| ml-biz-interaction-insight | ML | interaction insight, GenAI settings, event handling |
+| ml-buy-intent-insight | ML | buy intent, enrichment job |
+| ml-categorizer | ML | case type detection, category inference, priority determination |
+| ml-cner | ML | custom named entity recognition, entity extraction, GenAI settings |
+| ml-digital-assistant | AI | digital assistant, tenant mapping |
+| ml-duplicate-check | ML | duplicate check, account deduplication, settings |
+| ml-nba | ML | next best action results |
+| ml-nlp-foundation | ML | text summarization, GenAI summaries, profanity, NLP gRPC |
+| ml-nlp-topic-analyzer | ML | topic analysis, event handling |
+| ml-recommendation | ML | product recommendation, email draft, similar case, entity query |
+| ml-scenario-mngmnt | ML | ML scenario management, GenAI inference, BYO model, prompt extension |
+| ml-scoring | ML | lead/opportunity scoring, custom fields, readiness check |
+| mobile | Mobile | admin, metadata, gRPC |
+| monitoring | Monitoring | control panel, database monitoring |
+| msteams | Integration | MS Teams, MS Auth, MS Graph |
+| n-protos | Platform | gRPC stubs (master data, party processing, territory, org unit) |
+| notification | Notification | notification, counter, events |
+| number-range | Configuration | number range configuration, mock server |
+| onboarding | Platform | onboarding UI |
+| opportunity | Sales | party processing, approval, forecast, items, responsibility, document flow, create-with-reference, search |
+| output-management | Output | template management, decision table mapping, output rules |
+| perfect-store | Sales | store valuation, engagement map, point of engagement, IAM delegate |
+| person-interaction | Interaction | person interaction types, data privacy, notes, IAM delegate, search |
+| phone | Interaction | phone call, data privacy, notes, IAM delegate, search |
+| pricing | Pricing | pricing calculation, condition types, pricing procedures, master data replication, customization |
 | product | Product | archive |
-| product-list | Product List | product list, category, IAM delegate, gRPC |
-| product-metrics | Product Metrics | usage tracking, API data, user analytics, event producer, data enrichment |
-| promotion | Promotion | party roles, product groups, promotion mapping, IAM delegate, gRPC |
-| push-notification | Notifications | push notifications |
-| qual-xm-discover | Qualtrics | XM Discover integration |
-| rel-manager | Relationship Intelligence | engagement tracking, sync monitoring, identity configuration, retention, initial load |
-| release-toggle | Feature Toggles | feature flags, environment management, gRPC, edge service |
-| replication-monitor | Replication | replication monitoring, event handling, tenant management |
-| responsibility | Responsibility | responsibility evaluation, recipient determination, employee groups, custom responsibility |
-| return-order | Return Order | return reasons, data privacy, responsibility, end-of-purpose, IAM delegate, product metrics |
-| rex-adapter | REX Integration | REX adapter REST |
-| sales-contract | Sales Contract | party processing, approval workflow, item management, responsibility, document flow, subscription contract |
-| sales-navigator | Sales Navigator | sales navigator integration |
-| sales-order | Sales Order | party processing, approval workflow, item management, responsibility, document flow, data privacy, create-with-reference |
-| sales-planning | Sales Planning | account sales intelligence, intent topics, signals, event handling |
-| sales-playbook | Sales Playbook | playbook actions, multi-object playbook items, product actions, approval |
-| sales-quote | Sales Quote | party processing, approval workflow, item management, responsibility, document flow, data privacy, pricing |
-| sales-target-plan | Sales Target Plan | target distribution, responsibility, configuration, gRPC, event handling |
-| sapstart-content | SAP Start | start content management |
-| search | Search | elastic search, semantic search, MCP service, UI config |
-| selfservice | Self-Service | catalog, catalog items, requester groups, IAM delegate, document management |
-| service-catalog | Service Catalog | catalog management, category management, enrichment gRPC, search |
-| service-confirmation | Service | item categories, item types, migration, product metrics |
+| product-list | Product | product list, categories, IAM delegate, search |
+| product-metrics | Analytics | usage metrics, API data, user analytics, event tracking |
+| promotion | Sales | promotions, party roles, product groups, objectives, configuration, search |
+| push-notification | Notification | push notification |
+| qual-xm-discover | Feedback | XM Discover integration |
+| rel-manager | Relationship | relationship intelligence, engagement tracking, sync monitoring, retention |
+| release-toggle | Platform | feature flags, environment management, edge flags |
+| replication-monitor | Integration | replication monitoring, events, tenant |
+| responsibility | Responsibility | responsibility evaluation, recipient determination, employee groups |
+| return-order | Service | return order, data privacy, responsibility, retention, search |
+| rex-adapter | Integration | REX adapter |
+| sales-contract | Sales | party processing, approval, items, responsibility, document flow, subscription contract, search |
+| sales-navigator | Sales | sales navigator integration |
+| sales-order | Sales | party processing, approval, items, responsibility, document flow, data privacy, create-with-reference, search |
+| sales-planning | Sales | sales intelligence, intent topics, signals, event handling |
+| sales-playbook | Sales | playbook actions, items, approval, multi-object coverage |
+| sales-quote | Sales | party processing, approval, items, responsibility, document flow, data privacy, create-with-reference, search |
+| sales-target-plan | Sales | target plan, target distribution, responsibility, search |
+| sapstart-content | Platform | start content |
+| search | Search | search service, semantic search, MCP, admin, monitoring |
+| selfservice | Self-Service | catalog, catalog items, requester groups, IAM delegate |
+| service-catalog | Service | catalog, categories, enrichment, search |
+| service-confirmation | Service | item categories, item types, migration |
 | service-contract | Service | item categories, service contract types, gRPC, search |
-| service-level | Service | product metrics, enrichment gRPC |
-| service-object | Service | registered products, installed base, functional locations, data privacy, responsibility, enrichment gRPC |
-| service-order | Service | item categories, responsibility, data privacy, end-of-purpose, IAM delegate, gRPC |
-| service-quotation | Service | item categories, responsibility, data privacy, end-of-purpose, IAM delegate, gRPC |
-| service-sail | Service AI | agentic case, MCP, chat, BTP agent |
-| shell | Shell | navigation, user context, messaging, IAM delegate, gRPC, Dynatrace |
-| skill | Skill | skill groups, skill levels |
-| spatial | Spatial | geocoding, map, routing, clustering, optimization, gRPC |
-| survey | Survey | survey design, KPI, responsibility, data privacy, question bank, replication, gRPC |
-| target-group | Target Group | target group members, configuration, product metrics, search |
-| task | Task | document types, end-of-purpose, field settings, notes, attachments, related objects, mock server |
-| templates | Templates | template service, template usage, gRPC |
-| tenant | Tenant | tenant operations, usage metrics, data sync, SKU assignment, audit logging |
-| time-log | Time Log | time log management |
-| timeline | Timeline | timeline events, source entities, subscribers, event types |
-| transcript | Transcript | transcript service, gRPC |
-| utilities-collections | Utilities | dunning, write-off, security deposit, correspondence history, returns |
-| utilities-common | Utilities | contract accounts, bank, premise details, addresses, search |
-| utilities-contract-account | Utilities | contract account, credit worthiness, dunning, locks, code lists, gRPC |
-| utilities-financials | Utilities | billing, invoicing, payments, installment plans, dunning, open items |
+| service-level | Service | entity enrichment, product metrics gRPC |
+| service-object | Service | registered products, installed base, functional location, data privacy, responsibility, enrichment |
+| service-order | Service | item categories, data privacy, responsibility, retention, rejection reason, migration, search |
+| service-quotation | Service | item categories, data privacy, responsibility, retention, rejection reason, search |
+| service-sail | AI/Service | case agent, MCP, chat, action progress |
+| shell | Shell | navigation, user context, messaging, Dynatrace, WalkMe, IAM delegate |
+| skill | HR/Service | skills, skill groups, skill levels |
+| spatial | Spatial | geocoding, routing, clustering, optimization, address validation |
+| survey | Survey | survey design, KPI, responsibility, data privacy, replica, search |
+| target-group | Marketing | target group, members, configuration, search |
+| task | Task | task management, notes, attachments, end-of-purpose, field settings, search |
+| templates | Templates | template service, usage tracking, gRPC |
+| tenant | Platform | tenant management, operations, usage metrics, data sync |
+| time-log | Service | time logging |
+| timeline | Timeline | timeline events, source objects, subscribers, event types |
+| transcript | Interaction | transcript service, gRPC |
+| utilities-collections | Utilities | collections, dunning, write-off, correspondence history, security deposit |
+| utilities-common | Utilities | contract account, bank, premise details, address, search |
+| utilities-contract-account | Utilities | contract account, credit worthiness, dunning, locks, static code lists, search |
+| utilities-financials | Utilities | billing, payments, installment plan, invoicing, dunning, open items |
 | utilities-move | Utilities | move in/out, transfer, security deposit, contract account |
-| utilities-premise | Utilities | premise, meter reading, consumption, disconnection, AMI, gRPC |
-| utilities-sales | Utilities | utilities sales contract, sales order, process validation, monitoring |
-| value-mapping | Integration | code list mapping, extension mapping, gRPC |
-| visit | Visit | visit types, end-of-purpose, field settings, attachments, check-in/check-out, mock server |
-| visit-activity-planning | Visit Planning | activity planning, mock server |
-| visit-plan-standard | Visit Planning | route plan, visit list, event handling, search |
-| visit-planning | Visit Planning | route groups, end-of-purpose, field settings, account visit info, scheduling |
-| visit-recommendation | Visit Planning | visit recommendations, influencing factors, catalog, statistics |
-| warranty | Warranty | warranty management, enrichment gRPC, replication |
-| web-components | UI Framework | web components library |
-| where-used | Cross-cutting | where-used analysis |
-| workflow | Workflow | workflow rules, field updates, action triggers, scheduling, event reprocessing, monitoring |
+| utilities-premise | Utilities | premise, meter reading, disconnection, AMI, point of delivery, search |
+| utilities-sales | Utilities | utilities sales contract, sales order, process validation |
+| value-mapping | Integration | value mapping, extension mapping, external ID mapping, gRPC |
+| visit | Sales | visit types, end-of-purpose, check-in/check-out, field settings, attachments, search |
+| visit-activity-planning | Sales | visit activity planning, mock server |
+| visit-plan-standard | Sales | visit plan, route plan, visit list, event handling, search |
+| visit-planning | Sales | route groups, visit planning, end-of-purpose, field settings, scheduling, search |
+| visit-recommendation | Sales | visit recommendation, influencing factors, configuration, statistics |
+| warranty | Service | warranty, enrichment, replication, gRPC, search |
+| web-components | UI | web components, demo |
+| where-used | Platform | where-used tracking, gRPC |
+| workflow | Workflow | workflow rules, field update, action triggers, scheduling, event reprocessing, monitoring |

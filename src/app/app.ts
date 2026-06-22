@@ -32,6 +32,7 @@ export class App implements OnInit {
     const username = this.digestService.preferences().jiraUsername;
     this.digestService.loadUserLearning(username);
     this.digestService.loadProjectMap();
+    this.digestService.loadTeamOverview();
     this.usernameInput.set(username);
   }
 

@@ -75,6 +75,47 @@
   margin-bottom: 1.5rem;
 }
 
+.explanation .kw {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.entry-files-section {
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.entry-files-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding-top: 0.2rem;
+  white-space: nowrap;
+}
+
+.entry-files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.entry-file-chip {
+  background: #f0f4ff;
+  border: 1px solid #c7d7f5;
+  border-radius: 4px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.78rem;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  color: var(--accent);
+  user-select: text;
+  word-break: break-all;
+}
+
 .concepts-section {
   border-top: 1px solid var(--border);
   padding-top: 1rem;

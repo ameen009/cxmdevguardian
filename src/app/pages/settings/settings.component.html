@@ -3,6 +3,20 @@
   <p class="sub">Personalize how Guardian reaches you. Stored locally — nothing is shared.</p>
 </header>
 
+<section class="card faded">
+  <h3>What's next</h3>
+  <ul>
+    <!-- <li>Quiet hours — pause digest delivery in chosen ranges.</li> -->
+    <!-- <li>Digest frequency (daily / twice-daily) once scheduled runs are wired.</li> -->
+    <li>Git history scan — analyse commit messages and changed files across modules to build a richer, AI-inferred feature map on first setup.</li>
+    <li>Concept-level reminders driven by spaced repetition.</li>
+    <li>Analytics — ticket trends, time-in-status charts, and personal velocity over time.</li>
+    <li>Manager view — roll-up digest across team members with blocked/stale highlights.</li>
+    <li>Chat on Guide — ask follow-up questions about a requirement, scoped to the project context.</li>
+    <li>Background digest trigger — pre-fetch and cache the digest so the page loads instantly.</li>
+  </ul>
+</section>
+
 <section class="card">
   <h3>Developer mode</h3>
   <p class="hint">Junior mode adds plain-language context to every signal. Senior mode is dense and direct.</p>
@@ -84,7 +98,7 @@
     <input
       class="path-input"
       type="text"
-      placeholder="/Users/you/projects/my-app"
+      placeholder="/Users/I575678/IdeaProjects/cxm/modules"
       [value]="projectPathInput()"
       (change)="onProjectPathInput($event)"
       [disabled]="scanState() === 'running'"
@@ -121,16 +135,3 @@
     </div>
   </div>
 }
-
-<section class="card faded">
-  <h3>Coming in v2</h3>
-  <ul>
-    <!-- <li>Quiet hours — pause digest delivery in chosen ranges.</li> -->
-    <!-- <li>Digest frequency (daily / twice-daily) once scheduled runs are wired.</li> -->
-    <li>Concept-level reminders driven by spaced repetition.</li>
-    <li>Analytics — ticket trends, time-in-status charts, and personal velocity over time.</li>
-    <li>Manager view — roll-up digest across team members with blocked/stale highlights.</li>
-    <li>Chat on Guide — ask follow-up questions about a requirement, scoped to the project context.</li>
-    <li>Background digest trigger — pre-fetch and cache the digest so the page loads instantly.</li>
-  </ul>
-</section>

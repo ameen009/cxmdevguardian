@@ -13,16 +13,6 @@
   "I575678": {
     "concepts": [
       {
-        "id": "concept-1781807864093-65c769slype",
-        "name": "Data Import/Export (impex)",
-        "oneLiner": "",
-        "confidence": "learning",
-        "lastSeenAt": "2026-06-18T18:37:45.937Z",
-        "relatedSignalIds": [
-          "sig-002"
-        ]
-      },
-      {
         "id": "concept-1781807864093-zgt2rcx13e",
         "name": "JIRA workflow hygiene",
         "oneLiner": "",
@@ -31,9 +21,69 @@
         "relatedSignalIds": [
           "sig-002"
         ]
+      },
+      {
+        "id": "concept-1781850961694-y2dilmh4gcp",
+        "name": "Sales Contract domain model",
+        "oneLiner": "",
+        "confidence": "learning",
+        "lastSeenAt": "2026-06-20T19:43:59.301Z",
+        "relatedSignalIds": [
+          "sig-002"
+        ]
+      },
+      {
+        "id": "concept-1781978859672-88xowcfykmw",
+        "name": "Party processing",
+        "oneLiner": "",
+        "confidence": "learning",
+        "lastSeenAt": "2026-06-20T18:08:01.752Z",
+        "relatedSignalIds": [
+          "sig-003"
+        ]
+      },
+      {
+        "id": "concept-1781978859672-k19e45ozdqn",
+        "name": "Event-driven architecture",
+        "oneLiner": "",
+        "confidence": "confident",
+        "lastSeenAt": "2026-06-20T19:44:01.409Z",
+        "relatedSignalIds": [
+          "sig-003"
+        ]
+      },
+      {
+        "id": "concept-1781979286917-rmyiz8y7r4",
+        "name": "document flow",
+        "oneLiner": "",
+        "confidence": "learning",
+        "lastSeenAt": "2026-06-22T07:59:24.091Z",
+        "relatedSignalIds": [
+          "sig-003"
+        ]
+      },
+      {
+        "id": "concept-1782115144905-t2wdf5c3vh",
+        "name": "Account Merge",
+        "oneLiner": "",
+        "confidence": "new",
+        "lastSeenAt": "2026-06-22T07:59:04.905Z",
+        "relatedSignalIds": [
+          "sig-003"
+        ]
+      },
+      {
+        "id": "concept-1782117908785-y8u9y5md6lr",
+        "name": "Business Partner",
+        "oneLiner": "",
+        "confidence": "new",
+        "lastSeenAt": "2026-06-22T08:45:12.087Z",
+        "relatedSignalIds": [
+          "sig-003"
+        ]
       }
     ],
-    "updatedAt": "2026-06-18T18:40:26.761Z"
+    "updatedAt": "2026-06-22T08:45:14.591Z"
   },
   "I772735": {
     "concepts": [
@@ -80,8 +130,8 @@
         "id": "concept-1781809972390-qqjoj2e66v",
         "name": "memory leak",
         "oneLiner": "",
-        "confidence": "learning",
-        "lastSeenAt": "2026-06-18T19:12:56.162Z",
+        "confidence": "confident",
+        "lastSeenAt": "2026-06-20T07:40:27.205Z",
         "relatedSignalIds": [
           "sig-001"
         ]
@@ -90,13 +140,43 @@
         "id": "concept-1781809972390-p5e8xwqm05n",
         "name": "browser memory profiling",
         "oneLiner": "",
-        "confidence": "new",
-        "lastSeenAt": "2026-06-18T19:12:52.390Z",
+        "confidence": "learning",
+        "lastSeenAt": "2026-06-19T07:03:00.875Z",
         "relatedSignalIds": [
           "sig-001"
         ]
+      },
+      {
+        "id": "concept-1781852575263-ovq8qiw34n",
+        "name": "event listener cleanup",
+        "oneLiner": "",
+        "confidence": "learning",
+        "lastSeenAt": "2026-06-19T07:03:12.138Z",
+        "relatedSignalIds": [
+          "sig-001"
+        ]
+      },
+      {
+        "id": "concept-1781852575263-filktsai55w",
+        "name": "subscription management",
+        "oneLiner": "",
+        "confidence": "new",
+        "lastSeenAt": "2026-06-20T07:42:26.521Z",
+        "relatedSignalIds": [
+          "sig-001"
+        ]
+      },
+      {
+        "id": "concept-1781941211887-u0tfpkp2zzs",
+        "name": "IAM delegate pattern",
+        "oneLiner": "",
+        "confidence": "new",
+        "lastSeenAt": "2026-06-20T07:40:11.887Z",
+        "relatedSignalIds": [
+          "sig-002"
+        ]
       }
     ],
-    "updatedAt": "2026-06-18T19:13:11.545Z"
+    "updatedAt": "2026-06-20T18:01:03.768Z"
   }
 }
